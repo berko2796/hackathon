@@ -1,0 +1,22 @@
+{
+  "senaryo": "04_eksik_ihbar",
+  "aciklama": "İhbarlarda konum, zaman ya da anlamlı içerik yok. Sistem çökmemeli ve uydurma sonuç üretmemeli.",
+  "deprem": {
+    "buyukluk": 6.5,
+    "derinlik_km": 10,
+    "merkez": [39.75, 39.49],
+    "zaman_utc": "2026-12-14T00:12:08Z"
+  },
+  "sensorler": [],
+  "ihbarlar": [
+    {"id": "I1", "metin": "Bir şey oldu", "konum": null, "zaman_utc": "2026-12-14T00:30:00Z"},
+    {"id": "I2", "metin": "", "konum": [39.745, 39.485], "zaman_utc": null},
+    {"id": "I3", "metin": "yardım", "konum": null, "zaman_utc": null}
+  ],
+  "beklenen": {
+    "olay": "bilinmiyor",
+    "durum": "yetersiz_veri",
+    "oncelik": "dusuk",
+    "sistem_cokmemeli": true
+  }
+}

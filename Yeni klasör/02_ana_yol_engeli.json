@@ -1,0 +1,22 @@
+{
+  "senaryo": "02_ana_yol_engeli",
+  "aciklama": "Sensör verisi yok. Üç ayrı vatandaş aynı caddenin enkaz nedeniyle kapalı olduğunu bildiriyor. Sistem ihbarları birleştirip tek olay olarak doğrulamalı.",
+  "deprem": {
+    "buyukluk": 6.5,
+    "derinlik_km": 10,
+    "merkez": [39.75, 39.49],
+    "zaman_utc": "2026-12-14T00:12:08Z"
+  },
+  "sensorler": [],
+  "ihbarlar": [
+    {"id": "I1", "metin": "Ana cadde kapalı, bina enkazı yola düşmüş", "konum": [39.742, 39.481], "zaman_utc": "2026-12-14T00:20:00Z"},
+    {"id": "I2", "metin": "Ana caddeden geçilmiyor, araçlar geri dönüyor", "konum": [39.742, 39.482], "zaman_utc": "2026-12-14T00:21:15Z"},
+    {"id": "I3", "metin": "Cadde enkazla kapandı, ambulans giremiyor", "konum": [39.743, 39.481], "zaman_utc": "2026-12-14T00:22:40Z"}
+  ],
+  "beklenen": {
+    "olay": "ana_yol_engeli",
+    "durum": "dogrulandi",
+    "oncelik": "orta",
+    "birlestirilen_ihbar_sayisi": 3
+  }
+}

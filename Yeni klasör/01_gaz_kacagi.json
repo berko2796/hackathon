@@ -1,0 +1,24 @@
+{
+  "senaryo": "01_gaz_kacagi",
+  "aciklama": "Depremden kısa süre sonra iki gaz sensörü yüksek değer ölçüyor, şebeke sinyali kesilmiş, bir vatandaş da gaz kokusu ihbar ediyor. Tüm kaynaklar aynı yönü gösteriyor.",
+  "deprem": {
+    "buyukluk": 6.5,
+    "derinlik_km": 10,
+    "merkez": [39.75, 39.49],
+    "zaman_utc": "2026-12-14T00:12:08Z"
+  },
+  "sensorler": [
+    {"id": "S1", "tip": "gaz", "deger": 850, "birim": "ppm", "konum": [39.750, 39.490], "zaman_utc": "2026-12-14T00:14:02Z"},
+    {"id": "S2", "tip": "gaz", "deger": 790, "birim": "ppm", "konum": [39.751, 39.492], "zaman_utc": "2026-12-14T00:14:30Z"},
+    {"id": "S3", "tip": "sebeke", "durum": "sinyal_yok", "konum": [39.750, 39.491], "zaman_utc": "2026-12-14T00:14:10Z"}
+  ],
+  "ihbarlar": [
+    {"id": "I1", "metin": "Binanın önünde yoğun gaz kokusu var", "konum": [39.750, 39.490], "zaman_utc": "2026-12-14T00:15:00Z"}
+  ],
+  "beklenen": {
+    "olay": "gaz_kacagi",
+    "durum": "dogrulandi",
+    "oncelik": "yuksek",
+    "guven": "yuksek"
+  }
+}

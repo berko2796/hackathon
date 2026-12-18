@@ -1,0 +1,107 @@
+{
+  "senaryo_id": "bina_yikildi_gaz_kokusu",
+  "baslik": "Bina yıkıldı: gaz kokusu var mı?",
+  "kural": "Oylar sayılır. Var >= yok ise kırmızı. Yok fazla ama en az 1 kişi var diyorsa turuncu. Kimse var demiyorsa sarı.",
+  "baslangic": "soru_gaz",
+  "adimlar": {
+    "soru_gaz": {
+      "tip": "oylama",
+      "metin": "Gaz kokusu alıyor musun? Herkesin cevabını gir.",
+      "secenekler": [
+        {
+          "id": "var",
+          "metin": "Koku var"
+        },
+        {
+          "id": "yok",
+          "metin": "Koku yok"
+        }
+      ],
+      "kurallar": [
+        {
+          "kosul": "var > 0 && var >= yok",
+          "sonraki": "gaz_tehlikesi"
+        },
+        {
+          "kosul": "var > 0 && var < yok",
+          "sonraki": "gaz_suphesi"
+        },
+        {
+          "kosul": "var == 0",
+          "sonraki": "koku_yok"
+        }
+      ]
+    },
+    "gaz_tehlikesi": {
+      "tip": "uyari",
+      "seviye": "kirmizi",
+      "metin": "Gaz kaçağı var kabul et.",
+      "yapilacaklar": [
+        "Enkazdan uzaklaş, rüzgarı arkana al ve herkesi uzaklaştır.",
+        "Güvenli mesafeye geçince 112'yi ve 187 Doğal Gaz Acil hattını ara.",
+        "Gaz kokusu olduğunu ekiplere özellikle söyle."
+      ],
+      "yapilmayacaklar": [
+        "Çakmak, kibrit, sigara veya ateş yakma.",
+        "Elektrik düğmesi, zil veya jeneratör çalıştırma.",
+        "Kokunun olduğu yerde telefon veya el feneri açıp kapatma.",
+        "Araç çalıştırma.",
+        "Kokuyu kontrol etmek için enkaza yaklaşma veya girme."
+      ],
+      "sonraki": "soru_enkaz"
+    },
+    "koku_yok": {
+      "tip": "uyari",
+      "seviye": "sari",
+      "metin": "Koku alınmaması güvenli olduğu anlamına gelmez.",
+      "yapilacaklar": [
+        "Ateş yakma ve enkaza girme.",
+        "112'yi ara.",
+        "Sonradan koku alan olursa hemen uzaklaş."
+      ],
+      "sonraki": "soru_enkaz"
+    },
+    "soru_enkaz": {
+      "tip": "soru",
+      "metin": "Enkaz altından ses geliyor mu?",
+      "secenekler": [
+        {
+          "id": "var",
+          "metin": "Evet",
+          "sonraki": "ses_var"
+        },
+        {
+          "id": "yok",
+          "metin": "Hayır veya bilmiyorum",
+          "sonraki": "ekip_bekle"
+        }
+      ]
+    },
+    "ses_var": {
+      "tip": "bilgi",
+      "metin": "Enkaza çıkma. Güvenli yerden seslen, sesin geldiği yeri ve kişi sayısını 112'ye ve ekiplere bildir."
+    },
+    "ekip_bekle": {
+      "tip": "bilgi",
+      "metin": "Güvenli mesafede bekle. Binada kimlerin olabileceğini ekiplere bildir."
+    },
+    "gaz_suphesi": {
+      "tip": "uyari",
+      "seviye": "turuncu",
+      "metin": "Çoğunluk koku almıyor ama alan var. Kaçak olabilir, varmış gibi davran.",
+      "yapilacaklar": [
+        "Enkazdan uzaklaş, rüzgarı arkana al ve herkesi uzaklaştır.",
+        "Güvenli mesafeye geçince 112'yi ve 187 Doğal Gaz Acil hattını ara.",
+        "Gaz kokusu olduğunu ekiplere özellikle söyle."
+      ],
+      "yapilmayacaklar": [
+        "Çakmak, kibrit, sigara veya ateş yakma.",
+        "Elektrik düğmesi, zil veya jeneratör çalıştırma.",
+        "Kokunun olduğu yerde telefon veya el feneri açıp kapatma.",
+        "Araç çalıştırma.",
+        "Kokuyu kontrol etmek için enkaza yaklaşma veya girme."
+      ],
+      "sonraki": "soru_enkaz"
+    }
+  }
+}

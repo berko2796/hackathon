@@ -1,0 +1,264 @@
+{
+  "sema_surumu": "1.0.0",
+  "proje": {
+    "ad": "Deprem Sonrasi Davranis ve Yardim Ihtiyaci Gostergesi",
+    "aciklama": "Deprem sonrasinda telefon etkilesimi ve hareket verilerinden davranissal degisimleri inceleyen, cevrimdisi calisabilen prototip ayarlari.",
+    "yalnizca_prototip": true,
+    "ilk_surumu_desteklenen_platform": "Android"
+  },
+  "guvenlik_ve_sinirlamalar": {
+    "tibbi_cihaz_mi": false,
+    "stres_veya_bayilma_tanisi_koyar_mi": false,
+    "ekran_etkinligi_stres_olcumu_mu": false,
+    "hareketsizlik_dusuk_stres_anlamina_gelir_mi": false,
+    "tek_basina_hareketsizlik_bilinc_kaybini_kanitlar_mi": false,
+    "kullanilmasi_gereken_ifade": "Tahmini davranissal stres gostergesi; tibbi tani degildir.",
+    "onemli_aciklama": "Telefonun kullanilmamasi; bayilma, yaralanma, telefonun baska bir yerde olmasi, pilin bitmesi, kisinin telefonu kullanmamayi secmesi veya normal kullanim aliskanligi gibi pek cok nedenden kaynaklanabilir. Tek basina bayilma ya da stres kaniti sayilamaz."
+  },
+  "deprem_tetikleyicisi": {
+    "izleme_ne_zaman_baslar": "Uygulama deprem bildirimi aldiginda veya kullanici deprem modunu elle etkinlestirdiginde.",
+    "izleme_suresi_dakika": 60,
+    "analiz_araligi_dakika": 10,
+    "yeniden_kontrol_araligi_saniye": 60,
+    "verileri_cihazda_sakla": true,
+    "analiz_icin_internet_gerekli": false
+  },
+  "veri_toplama": {
+    "ekran_etkinlikleri": {
+      "etkin": true,
+      "izlenecek_olaylar": [
+        "screen_interactive_count",
+        "screen_non_interactive_count",
+        "keyguard_hidden_count",
+        "keyguard_shown_count"
+      ],
+      "android_arayuzu": "UsageStatsManager / UsageEvents",
+      "izin_aciklamasi": "Kullanicinin Android ayarlarindan uygulamaya kullanim erisimi izni vermesi gerekir. Verilere erisim, cihaza ve Android surumune gore degisebilir."
+    },
+    "hareket_sensorleri": {
+      "etkin": true,
+      "tercih_edilen_sensorler": [
+        "TYPE_ACCELEROMETER",
+        "TYPE_GYROSCOPE"
+      ],
+      "olculecek_degerler": [
+        "hareket_duzeyi",
+        "ani_darbe_suphesi",
+        "hareketsiz_kalma_suresi_saniye",
+        "sensor_verisi_mevcut_mu"
+      ],
+      "sensor_aciklamasi": "Hareket sensorleri yalnizca telefonun hareketini olcer; kisinin beden hareketini dogrudan olcmez. Telefon kisinin uzerinde degilse yorumun guvenilirligi azalir.",
+      "arka_plan_aciklamasi": "Android'in arka plan sensor kisitlamalari vardir. Surekli izleme gerekiyorsa Android surumune uygun, kullaniciya gorunen ve gerekli izinleri dogru tanimlanmis bir on plan hizmeti (foreground service) tasarlanmalidir."
+    },
+    "istege_bagli_veriler": {
+      "akilli_saat_kalp_atim_hizi": {
+        "etkin": false,
+        "aciklama": "Yalnizca kullanicinin eslestirdigi uyumlu bir giyilebilir cihaz ve gerekli izinler varsa kullanilabilir. Kalp atim hizi tek basina stres veya bayilma tanisi koydurmaz."
+      },
+      "kullanici_durum_kontrolu": {
+        "etkin": true,
+        "aciklama": "Kullaniciya iyi olup olmadigini soran kisa bir ekran gosterilir."
+      }
+    }
+  },
+  "kisisel_normal_kullanim": {
+    "etkin": true,
+    "ogrenme_suresi_gun": 7,
+    "gunun_ayni_saatleriyle_karsilastir": true,
+    "gerekli_en_az_gecerli_gun": 3,
+    "karsilastirilacak_degerler": [
+      "10_dakikada_ekran_kilidi_acma_sayisi",
+      "10_dakikada_ekran_etkilesimi_sayisi"
+    ],
+    "normal_kullanim_verisi_yoksa": "Dusuk_guven_duzeyiyle_ornek_sabit_esikler_kullanilir.",
+    "gizlilik": "Ham olay verileri mumkun oldugunca cihazda tutulmalidir. Kullanici acikca izin vermedikce sunucuya gonderilmemelidir."
+  },
+  "stres_gostergesi": {
+    "anlami": "Telefon etkilesimindeki olagan disi artis; dogrudan psikolojik stres olcumu degildir.",
+    "sonuc_etiketleri": [
+      "dusuk_davranissal_degisim",
+      "orta_duzey_davranissal_degisim",
+      "yuksek_davranissal_degisim",
+      "veri_yetersiz_belirsiz"
+    ],
+    "prototip_esikleri": {
+      "olcum_araligi_dakika": 10,
+      "mutlak_kilit_acma_sayilari": {
+        "dusuk_en_fazla": 2,
+        "orta_en_az": 3,
+        "orta_en_fazla": 5,
+        "yuksek_en_az": 6
+      },
+      "kisisel_normal_kullanima_gore_carpan": {
+        "orta_duzey_esigi": 1.5,
+        "yuksek_duzey_esigi": 2.0
+      },
+      "kisisel_karsilastirma_icin_en_az_kilit_acma": 3
+    },
+    "karar_kurallari": [
+      {
+        "kosul": "Analiz araliginda ekran kilidi hic acilmadiysa (sayi 0 ise).",
+        "sonuc": "veri_yetersiz_belirsiz",
+        "guven_duzeyi": "dusuk",
+        "aciklama": "Hic etkilesim olmamasi dusuk stres kaniti degildir. Ayri bir kullanici durum kontrolu baslatilmalidir."
+      },
+      {
+        "kosul": "Ekran etkinligi verisi yoksa veya gerekli izin verilmemisse.",
+        "sonuc": "veri_yetersiz_belirsiz",
+        "guven_duzeyi": "dusuk"
+      },
+      {
+        "kosul": "10 dakikada kilit acma sayisi en az 6 ise VEYA kisisel normal degerin en az 2 katiysa ve en az 3 kilit acma gerceklesmisse.",
+        "sonuc": "yuksek_davranissal_degisim",
+        "guven_duzeyi": "dusuk_orta"
+      },
+      {
+        "kosul": "10 dakikada kilit acma sayisi 3 ile 5 arasindaysa VEYA kisisel normal degerin en az 1,5 katiysa ve en az 3 kilit acma gerceklesmisse.",
+        "sonuc": "orta_duzey_davranissal_degisim",
+        "guven_duzeyi": "dusuk_orta"
+      },
+      {
+        "kosul": "Veri gecerliyse, 10 dakikada kilit acma sayisi 1 veya 2 ise ve kisisel normal kullanimdan belirgin sapma yoksa.",
+        "sonuc": "dusuk_davranissal_degisim",
+        "guven_duzeyi": "dusuk"
+      }
+    ],
+    "uyari": "Bu sayisal esikler yalnizca ilk yazilim prototipini denemek icindir. Bilimsel olarak dogrulanmis stres sinirlari degildir. Gercek stres seviyesi gibi sunulmadan once saha verileri ve uzman degerlendirmesiyle test edilmelidir."
+  },
+  "yardim_ihtiyaci_suphesi_tespiti": {
+    "amac": "Stres gostergesinden bagimsiz olarak olasi yardim ihtiyacini fark etmek.",
+    "olasi_durumlar": [
+      "yardim_ihtiyaci_isareti_yok",
+      "kullaniciya_durum_sorulmali",
+      "olasi_dusme",
+      "kullanici_yanit_vermemis_olabilir",
+      "cihaz_veya_sensor_verisi_belirsiz"
+    ],
+    "kurallar": [
+      {
+        "kural_kodu": "Y1",
+        "kosul": "Ekran kilidi hic acilmadi ancak guvenilir bir dusme veya darbe sinyali yok.",
+        "durum": "kullaniciya_durum_sorulmali",
+        "yapilacak_islem": "Kullaniciya iyi olup olmadigi sorulur. Yalnizca hareketsizlige dayanarak bilincini kaybettigi soylenmez ve otomatik acil durum bildirimi gonderilmez."
+      },
+      {
+        "kural_kodu": "Y2",
+        "kosul": "Ani darbe suphe sinyali algilandi ve ardindan telefon normal disi bicimde hareketsiz kaldi.",
+        "durum": "olasi_dusme",
+        "yapilacak_islem": "Tam ekran durum kontrolu gosterilir ve ayarlanabilir bir yanit suresi baslatilir. Telefonun yere dusmesi benzer sinyal olusturabilecegi icin bu durum yalnizca olasi dusme olarak ele alinir."
+      },
+      {
+        "kural_kodu": "Y3",
+        "kosul": "Olası dusme sinyali var VE kullanici kontrol ekranina sure dolmadan yanit vermedi.",
+        "durum": "kullanici_yanit_vermemis_olabilir",
+        "yapilacak_islem": "Acil yardim ihtiyaci uyarisi gosterilir. Onceden etkinlestirilmisse cihaz alarmi calistirilir ve kullanicinin daha once izin verdigi guvenilir kisilere gonderilecek bildirim siraya alinir. Bayilma tespit edildigi iddia edilmez."
+      },
+      {
+        "kural_kodu": "Y4",
+        "kosul": "Hareket sensoru kullanilamiyor, telefonun pili kritik seviyede veya veri toplama kesintiye ugradi.",
+        "durum": "cihaz_veya_sensor_verisi_belirsiz",
+        "yapilacak_islem": "Cihazin mevcut verilerle durumu degerlendiremedigi belirtilir. Eksik veri hicbir zaman dusuk risk veya guvende olma sonucu olarak yorumlanmaz."
+      }
+    ],
+    "kullanici_durum_kontrol_ekrani": {
+      "mesaj": "Iyi misiniz? Yardima ihtiyaciniz var mi?",
+      "secenekler": [
+        "IYIYIM",
+        "YARDIMA_IHTIYACIM_VAR",
+        "YANIMDA_BIRI_VAR"
+      ],
+      "yanit_suresi_saniye": 30,
+      "ekrani_bir_kez_daha_goster": true,
+      "titresim_etkin": true,
+      "kullanici_izin_verirse_ses_etkin": true
+    },
+    "guvenilir_kisi_bildirimi": {
+      "varsayilan_olarak_etkin": false,
+      "onceden_kullanici_izni_gerekli": true,
+      "internet_baglantisi_geldiginde_gonder": true,
+      "konum_izni_ve_verisi_varsa_konumu_ekle": true,
+      "bildirim_metni": "Deprem sonrasi cihaz olasi dusme ve hareketsizlik sinyali algiladi ve kullanicidan yanit alamadi. Bu bir bayilma tanisi degildir. Lutfen kullanicinin durumunu kontrol edin.",
+      "cevrimdisi_calisma": "Bildirim cihazda bekleyenler listesine kaydedilir ve yalnizca internet baglantisi saglandiginda gonderilir.",
+      "acil_servisleri_otomatik_ara": false
+    },
+    "acil_durum_yonlendirmesi": {
+      "ulke": "Turkiye",
+      "acil_numara": "112",
+      "talimat": "Kisinin bilincini kaybetmis olabilecegi, yaralandigi veya ciddi tehlikede oldugu dusunuluyorsa yanindaki kisi 112'yi aramalidir. Uygulama yalnizca telefon verilerinden bayilma tanisi koyamaz."
+    }
+  },
+  "ornek_cikti": {
+    "zaman": "2026-12-14T18:00:00+03:00",
+    "stres_gostergesi": {
+      "etiket": "veri_yetersiz_belirsiz",
+      "ekranda_gosterilecek_metin": "Davranissal stres gostergesi hesaplanamadi.",
+      "guven_duzeyi": "dusuk",
+      "neden": "Telefon etkilesim verisi yok. Bu durum dusuk stres anlamina gelmez."
+    },
+    "yardim_ihtiyaci_degerlendirmesi": {
+      "durum": "kullaniciya_durum_sorulmali",
+      "ekranda_gosterilecek_metin": "Lutfen kullanicinin durumunu kontrol edin.",
+      "neden": "Telefon etkilesimi yok ancak olasi dusme sinyali bulunmuyor."
+    }
+  },
+  "test_senaryolari": [
+    {
+      "senaryo_kodu": "S1",
+      "ad": "Telefon cok sik aciliyor.",
+      "girdiler": {
+        "son_10_dakikadaki_kilit_acma_sayisi": 9,
+        "kisisel_normal_10_dakikalik_kilit_acma_sayisi": 2,
+        "ani_darbe_suphesi": false,
+        "sensor_verisi_mevcut": true
+      },
+      "beklenen_sonuc": {
+        "stres_gostergesi": "yuksek_davranissal_degisim",
+        "yardim_durumu": "yardim_ihtiyaci_isareti_yok"
+      }
+    },
+    {
+      "senaryo_kodu": "S2",
+      "ad": "Telefon hic acilmiyor ancak dusme sinyali yok.",
+      "girdiler": {
+        "son_10_dakikadaki_kilit_acma_sayisi": 0,
+        "kisisel_normal_10_dakikalik_kilit_acma_sayisi": 2,
+        "ani_darbe_suphesi": false,
+        "sensor_verisi_mevcut": true
+      },
+      "beklenen_sonuc": {
+        "stres_gostergesi": "veri_yetersiz_belirsiz",
+        "yardim_durumu": "kullaniciya_durum_sorulmali",
+        "aciklama": "Sifir etkilesim dusuk stres olarak yorumlanmaz; kullanicinin durumu kontrol edilir."
+      }
+    },
+    {
+      "senaryo_kodu": "S3",
+      "ad": "Olası dusme sinyali var ve kullanici yanit vermiyor.",
+      "girdiler": {
+        "son_10_dakikadaki_kilit_acma_sayisi": 0,
+        "ani_darbe_suphesi": true,
+        "darbe_sonrasi_olagan_disi_hareketsizlik": true,
+        "kontrol_suresi_icinde_yanit_verdi_mi": false,
+        "sensor_verisi_mevcut": true
+      },
+      "beklenen_sonuc": {
+        "stres_gostergesi": "veri_yetersiz_belirsiz",
+        "yardim_durumu": "kullanici_yanit_vermemis_olabilir",
+        "yapilacak_islem": "Acil yardim ihtiyaci uyarisi gosterilir ve onceden ayarlanmis guvenilir kisi bildirimleri kullanilir."
+      }
+    },
+    {
+      "senaryo_kodu": "S4",
+      "ad": "Sensor verisi alinamiyor.",
+      "girdiler": {
+        "son_10_dakikadaki_kilit_acma_sayisi": null,
+        "ani_darbe_suphesi": null,
+        "sensor_verisi_mevcut": false
+      },
+      "beklenen_sonuc": {
+        "stres_gostergesi": "veri_yetersiz_belirsiz",
+        "yardim_durumu": "cihaz_veya_sensor_verisi_belirsiz"
+      }
+    }
+  ]
+}

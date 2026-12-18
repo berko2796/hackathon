@@ -1,0 +1,33 @@
+{
+  "senaryo": "07_tek_ihbar_sensorsuz",
+  "aciklama": "Tek ama somut ihbar, bölgede sensör yok. Gerçekte kaçak var; sistem 'asılsız' diye atmamalı, teyit istemeli.",
+  "gercek_durum": "gercek_kacak",
+  "deprem": {
+    "buyukluk": 6.5,
+    "derinlik_km": 10,
+    "merkez": [
+      39.75,
+      39.49
+    ],
+    "zaman_utc": "2026-12-14T00:12:08Z"
+  },
+  "sensorler": [],
+  "ihbarlar": [
+    {
+      "id": "I1",
+      "kisi_id": "K1",
+      "metin": "Mavi kapılı binanın bodrumundan tıslama sesi ve gaz kokusu geliyor",
+      "konum": [
+        39.76,
+        39.5
+      ],
+      "zaman_utc": "2026-12-14T00:30:00Z"
+    }
+  ],
+  "beklenen": {
+    "olay": "gaz_kacagi",
+    "durum": "belirsiz",
+    "oncelik": "orta",
+    "teyit_gerekli": true
+  }
+}

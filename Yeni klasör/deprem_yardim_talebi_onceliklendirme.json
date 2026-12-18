@@ -1,0 +1,180 @@
+{
+  "proje_adi": "Deprem Sonrasi Yardim Talebi Onceliklendirme Sistemi",
+  "surum": "1.0.0",
+  "dil": "tr",
+  "amac": "Deprem sonrasinda farkli bolgelerden gelen yardim taleplerini, talep eden benzersiz kisi sayisini esas alarak siralamak ve acil hayati tehlike bildirimlerini gozden kacirmamak.",
+  "onemli_guvenlik_notu": "Bu sistem kurtarma karari vermez. Yalnizca ekiplerin hangi bolgeleri once kontrol edecegine yardimci olan bir karar destek aracidir. Sayisal esikler ornek prototip degerleridir; saha verileri ve uzman gorusuyle test edilmeden gercek operasyonlarda kullanilmamalidir.",
+  "veri_modeli": {
+    "bolge": {
+      "bolge_id": "TR-IST-ORNEK-001",
+      "bolge_adi": "Ornek Mahalle",
+      "benzersiz_yardim_isteyen_kisi_sayisi": 0,
+      "dogrulanmis_talep_sayisi": 0,
+      "dogrulanmamis_talep_sayisi": 0,
+      "hayati_tehlike_bildirimi_sayisi": 0,
+      "enkaz_altinda_oldugunu_bildiren_kisi_sayisi": 0,
+      "acil_saglik_yardimi_bildirimi_sayisi": 0,
+      "son_guncelleme": "2026-12-14T18:00:00+03:00",
+      "veri_kaynagi": ["kullanici_sos", "yetkili_ekip", "cevrimdisi_aktarim"],
+      "konum_dogrulama_durumu": "kismi"
+    },
+    "yardim_talebi": {
+      "talep_id": "talep-0001",
+      "anonim_kullanici_kodu": "anonim-cihaz-001",
+      "bolge_id": "TR-IST-ORNEK-001",
+      "talep_turu": "acil_yardim",
+      "aciliyet": "yuksek",
+      "enkaz_altinda": false,
+      "hayati_tehlike": false,
+      "dogrulama_durumu": "dogrulanmamis",
+      "olusturulma_zamani": "2026-12-14T18:00:00+03:00"
+    }
+  },
+  "talep_turleri": [
+    "genel_yardim",
+    "enkaz_altinda",
+    "acil_saglik_yardimi",
+    "yangin_veya_gaz_kacagi",
+    "guvenli_bolgeye_ulasim",
+    "diger"
+  ],
+  "onceliklendirme": {
+    "ana_ilke": "Bolgedeki benzersiz yardim isteyen kisi sayisi temel oncelik gostergesidir. Ancak tek bir hayati tehlike, enkaz altinda kalma veya acil saglik bildirimi, bolgenin toplam talep sayisi dusuk olsa bile acil kontrol gerektirebilir.",
+    "benzersiz_kisi_hesaplama": "Ayni kisinin ayni olay icin tekrarladigi talepler tek kisi olarak sayilir. Birden fazla kanaldan gelen kayitlar, guvenli anonim eslestirme ile birlestirilir. Kisi kimligi veya gereksiz kisisel veri toplanmaz.",
+    "talep_yogunlugu_esikleri": [
+      {
+        "en_az_kisi": 0,
+        "en_fazla_kisi": 0,
+        "seviye": "talep_yok",
+        "oncelik": 0
+      },
+      {
+        "en_az_kisi": 1,
+        "en_fazla_kisi": 4,
+        "seviye": "dusuk",
+        "oncelik": 1
+      },
+      {
+        "en_az_kisi": 5,
+        "en_fazla_kisi": 14,
+        "seviye": "orta",
+        "oncelik": 2
+      },
+      {
+        "en_az_kisi": 15,
+        "en_fazla_kisi": 29,
+        "seviye": "yuksek",
+        "oncelik": 3
+      },
+      {
+        "en_az_kisi": 30,
+        "en_fazla_kisi": null,
+        "seviye": "kritik",
+        "oncelik": 4
+      }
+    ],
+    "acil_durum_kurallari": [
+      {
+        "kosul": "enkaz_altinda_oldugunu_bildiren_kisi_sayisi > 0",
+        "eylem": "Bolgeyi acil uzman kontrolu icin isaretle; talep sayisi az olsa da ust siraya tasi."
+      },
+      {
+        "kosul": "hayati_tehlike_bildirimi_sayisi > 0 veya acil_saglik_yardimi_bildirimi_sayisi > 0",
+        "eylem": "Bolgeye acil kontrol uyarisi ekle ve yetkili acil mudahale kanallarina iletilmek uzere sirala."
+      },
+      {
+        "kosul": "dogrulanmamis_talep_sayisi > 0",
+        "eylem": "Talepleri yok sayma; ayri olarak dogrulama bekliyor etiketiyle goster. Mumkunse ikinci bir kaynakla teyit et."
+      }
+    ],
+    "skor_hesaplama": {
+      "aciklama": "Prototip icin 0-100 arasi destekleyici bir puan. Benzersiz yardim isteyen kisi sayisi puanin en buyuk bolumunu olusturur. Acil durum bildirimleri ek puan getirir ve ayri acil durum kurallari her zaman uygulanir.",
+      "agirliklar": {
+        "talep_sayisi": 0.6,
+        "aciliyet": 0.25,
+        "dogrulama": 0.15
+      },
+      "formul": "oncelik_puani = (talep_sayisi_puani * 0.60) + (aciliyet_puani * 0.25) + (dogrulama_puani * 0.15)",
+      "talep_sayisi_puani": "min(benzersiz_yardim_isteyen_kisi_sayisi / 30, 1) * 100",
+      "aciliyet_puani": "Hayati tehlike veya enkaz alti bildirimi varsa 100; acil saglik bildirimi varsa 80; diger yuksek aciliyetli talepler varsa 60; yalnizca genel yardim talebi varsa 30; talep yoksa 0.",
+      "dogrulama_puani": "Dogrulanmis taleplerin tum benzersiz taleplere orani * 100. Hic talep yoksa 0.",
+      "puan_esikleri": [
+        {"en_az": 0, "en_fazla": 24.99, "seviye": "dusuk"},
+        {"en_az": 25, "en_fazla": 49.99, "seviye": "orta"},
+        {"en_az": 50, "en_fazla": 74.99, "seviye": "yuksek"},
+        {"en_az": 75, "en_fazla": 100, "seviye": "kritik"}
+      ],
+      "siralamada_oncelik": [
+        "Once enkaz alti veya hayati tehlike bildirimi bulunan bolgeleri kontrol et.",
+        "Sonra benzersiz yardim isteyen kisi sayisi fazla olan bolgeleri sirala.",
+        "Esitlik varsa acil saglik bildirimi ve dogrulanmis talep sayisi fazla olan bolgeyi ustte goster.",
+        "Konum veya talep dogrulugu dusukse bunu haritada acikca belirt; veriyi kesin bilgi gibi sunma."
+      ]
+    }
+  },
+  "ornek_bolgeler": [
+    {
+      "bolge_id": "bolge-A",
+      "bolge_adi": "A Bolgesi",
+      "benzersiz_yardim_isteyen_kisi_sayisi": 42,
+      "dogrulanmis_talep_sayisi": 35,
+      "dogrulanmamis_talep_sayisi": 7,
+      "hayati_tehlike_bildirimi_sayisi": 2,
+      "enkaz_altinda_oldugunu_bildiren_kisi_sayisi": 1,
+      "acil_saglik_yardimi_bildirimi_sayisi": 3,
+      "beklenen_talep_seviyesi": "kritik",
+      "beklenen_ek_uyari": "Acil uzman kontrolu gerekli"
+    },
+    {
+      "bolge_id": "bolge-B",
+      "bolge_adi": "B Bolgesi",
+      "benzersiz_yardim_isteyen_kisi_sayisi": 18,
+      "dogrulanmis_talep_sayisi": 12,
+      "dogrulanmamis_talep_sayisi": 6,
+      "hayati_tehlike_bildirimi_sayisi": 0,
+      "enkaz_altinda_oldugunu_bildiren_kisi_sayisi": 0,
+      "acil_saglik_yardimi_bildirimi_sayisi": 2,
+      "beklenen_talep_seviyesi": "yuksek",
+      "beklenen_ek_uyari": "Acil saglik bildirimleri kontrol edilmeli"
+    },
+    {
+      "bolge_id": "bolge-C",
+      "bolge_adi": "C Bolgesi",
+      "benzersiz_yardim_isteyen_kisi_sayisi": 3,
+      "dogrulanmis_talep_sayisi": 2,
+      "dogrulanmamis_talep_sayisi": 1,
+      "hayati_tehlike_bildirimi_sayisi": 0,
+      "enkaz_altinda_oldugunu_bildiren_kisi_sayisi": 0,
+      "acil_saglik_yardimi_bildirimi_sayisi": 0,
+      "beklenen_talep_seviyesi": "dusuk",
+      "beklenen_ek_uyari": "Dogrulama bekleyen bir talep var"
+    }
+  ],
+  "ornek_cikti": {
+    "siralanmis_bolgeler": ["bolge-A", "bolge-B", "bolge-C"],
+    "aciklama": "A Bolgesi daha fazla benzersiz yardim talebi ve hayati tehlike bildirimi nedeniyle ilk siradadir. Bu liste otomatik kurtarma emri degildir; gorevli ekiplerin dogrulama ve saha degerlendirmesi yapmasi gerekir."
+  },
+  "cevrimdisi_calisma": {
+    "internet_yokken": [
+      "Yardim taleplerini cihazda guvenli sekilde gecici olarak kaydet.",
+      "Ayni cihazdan gelen tekrar talepleri birlestir.",
+      "Kaydin olusturulma zamanini ve konum dogruluk bilgisini sakla.",
+      "Baglanti geldiginde kayitlari sunucuya gonder ve tekrar eden kayitlari yeniden kontrol et."
+    ],
+    "sinir": "Bir telefonun kaydettigi talepler, diger telefonlara veya kurtarma ekiplerine internet ya da calisan bir cihazdan cihaza aktarim kanali olmadan otomatik ulasmaz."
+  },
+  "gizlilik_ve_guvenlik": [
+    "Gereksiz ad, telefon numarasi veya hassas kisisel veri toplama.",
+    "Kullaniciyi mumkun oldugunca rastgele anonim bir kodla temsil et.",
+    "Konum verisini yalnizca acil durum amaciyla ve kullanici izniyle isle.",
+    "Sahte veya tekrar eden talepleri tespit etmeye calis; ancak supheli talepleri otomatik olarak silme, dogrulama icin ayir.",
+    "Yardim talebi sayisinin dusuk olmasi o bolgede kimsenin yardima ihtiyaci olmadigini kanitlamaz."
+  ],
+  "arayuz_icin_ornek_mesajlar": {
+    "kritik": "Bu bolgede cok sayida yardim talebi var. Acil kontrol ve dogrulama oneriliyor.",
+    "yuksek": "Bu bolgede yardim talebi yogunlugu yuksek.",
+    "orta": "Bu bolgede yardim talepleri bulunuyor; yeni bildirimler takip ediliyor.",
+    "dusuk": "Su anda az sayida yardim talebi kaydedildi. Bu, yardim ihtiyaci olmadigi anlamina gelmez.",
+    "dogrulanmamis": "Bu bolgedeki bazi bildirimler henuz dogrulanmadi."
+  }
+}

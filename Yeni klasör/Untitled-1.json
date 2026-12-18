@@ -1,0 +1,256 @@
+{
+  "senaryo": "deprem_buyuklugu_araliklari",
+  "aciklama": "Büyüklük aralıklarına göre uyarı seviyesini test eder. Eşikler ÖRNEKTİR, ekibin gerçek eşikleriyle değiştirilmelidir. Aralık kuralı: alt sınır dahil, üst sınır hariç (son aralıkta üst de dahil).",
+  "aralik_kurali": "[alt, ust)",
+  "sabit_girdi": {
+    "derinlik_km": 10,
+    "merkez": [
+      39.75,
+      39.49
+    ],
+    "zaman_utc": "2026-12-14T00:12:08Z",
+    "bina": {
+      "yapim_yili": 1985,
+      "kat": 6,
+      "zemin": "yumusak"
+    }
+  },
+  "araliklar": [
+    {
+      "ad": "uyari_yok",
+      "alt": 0.0,
+      "ust": 3.0,
+      "uyari": "yok",
+      "etki": "yok"
+    },
+    {
+      "ad": "bilgi",
+      "alt": 3.0,
+      "ust": 5.0,
+      "uyari": "bilgi",
+      "etki": "hafif"
+    },
+    {
+      "ad": "orta",
+      "alt": 5.0,
+      "ust": 6.0,
+      "uyari": "uyari",
+      "etki": "orta"
+    },
+    {
+      "ad": "guclu",
+      "alt": 6.0,
+      "ust": 7.0,
+      "uyari": "acil",
+      "etki": "yuksek"
+    },
+    {
+      "ad": "cok_guclu",
+      "alt": 7.0,
+      "ust": 10.0,
+      "uyari": "en_acil",
+      "etki": "cok_yuksek"
+    }
+  ],
+  "test_vakalari": [
+    {
+      "id": "sinir_alt_3.0",
+      "tur": "sinir",
+      "buyukluk": 3.0,
+      "beklenen": {
+        "seviye": "bilgi",
+        "uyari": "bilgi",
+        "etki": "hafif"
+      },
+      "not": "bilgi aralığının alt sınırı (dahil)"
+    },
+    {
+      "id": "sinir_hemen_alti_3.0",
+      "tur": "sinir",
+      "buyukluk": 2.9,
+      "beklenen": {
+        "seviye": "uyari_yok",
+        "uyari": "yok",
+        "etki": "yok"
+      },
+      "not": "3.0 değerinin hemen altı, önceki aralıkta kalmalı"
+    },
+    {
+      "id": "sinir_alt_5.0",
+      "tur": "sinir",
+      "buyukluk": 5.0,
+      "beklenen": {
+        "seviye": "orta",
+        "uyari": "uyari",
+        "etki": "orta"
+      },
+      "not": "orta aralığının alt sınırı (dahil)"
+    },
+    {
+      "id": "sinir_hemen_alti_5.0",
+      "tur": "sinir",
+      "buyukluk": 4.9,
+      "beklenen": {
+        "seviye": "bilgi",
+        "uyari": "bilgi",
+        "etki": "hafif"
+      },
+      "not": "5.0 değerinin hemen altı, önceki aralıkta kalmalı"
+    },
+    {
+      "id": "sinir_alt_6.0",
+      "tur": "sinir",
+      "buyukluk": 6.0,
+      "beklenen": {
+        "seviye": "guclu",
+        "uyari": "acil",
+        "etki": "yuksek"
+      },
+      "not": "guclu aralığının alt sınırı (dahil)"
+    },
+    {
+      "id": "sinir_hemen_alti_6.0",
+      "tur": "sinir",
+      "buyukluk": 5.9,
+      "beklenen": {
+        "seviye": "orta",
+        "uyari": "uyari",
+        "etki": "orta"
+      },
+      "not": "6.0 değerinin hemen altı, önceki aralıkta kalmalı"
+    },
+    {
+      "id": "sinir_alt_7.0",
+      "tur": "sinir",
+      "buyukluk": 7.0,
+      "beklenen": {
+        "seviye": "cok_guclu",
+        "uyari": "en_acil",
+        "etki": "cok_yuksek"
+      },
+      "not": "cok_guclu aralığının alt sınırı (dahil)"
+    },
+    {
+      "id": "sinir_hemen_alti_7.0",
+      "tur": "sinir",
+      "buyukluk": 6.9,
+      "beklenen": {
+        "seviye": "guclu",
+        "uyari": "acil",
+        "etki": "yuksek"
+      },
+      "not": "7.0 değerinin hemen altı, önceki aralıkta kalmalı"
+    },
+    {
+      "id": "alt_uc_0.0",
+      "tur": "sinir",
+      "buyukluk": 0.0,
+      "beklenen": {
+        "seviye": "uyari_yok",
+        "uyari": "yok",
+        "etki": "yok"
+      },
+      "not": "en düşük geçerli değer"
+    },
+    {
+      "id": "ust_uc_10.0",
+      "tur": "sinir",
+      "buyukluk": 10.0,
+      "beklenen": {
+        "seviye": "cok_guclu",
+        "uyari": "en_acil",
+        "etki": "cok_yuksek"
+      },
+      "not": "en yüksek geçerli değer"
+    },
+    {
+      "id": "orta_1.5",
+      "tur": "orta_deger",
+      "buyukluk": 1.5,
+      "beklenen": {
+        "seviye": "uyari_yok",
+        "uyari": "yok",
+        "etki": "yok"
+      }
+    },
+    {
+      "id": "orta_4.0",
+      "tur": "orta_deger",
+      "buyukluk": 4.0,
+      "beklenen": {
+        "seviye": "bilgi",
+        "uyari": "bilgi",
+        "etki": "hafif"
+      }
+    },
+    {
+      "id": "orta_5.5",
+      "tur": "orta_deger",
+      "buyukluk": 5.5,
+      "beklenen": {
+        "seviye": "orta",
+        "uyari": "uyari",
+        "etki": "orta"
+      }
+    },
+    {
+      "id": "orta_6.5",
+      "tur": "orta_deger",
+      "buyukluk": 6.5,
+      "beklenen": {
+        "seviye": "guclu",
+        "uyari": "acil",
+        "etki": "yuksek"
+      }
+    },
+    {
+      "id": "orta_8.0",
+      "tur": "orta_deger",
+      "buyukluk": 8.0,
+      "beklenen": {
+        "seviye": "cok_guclu",
+        "uyari": "en_acil",
+        "etki": "cok_yuksek"
+      }
+    }
+  ],
+  "gecersiz_girdiler": [
+    {
+      "id": "negatif",
+      "buyukluk": -1,
+      "beklenen": {
+        "davranis": "gecersiz_girdi_kontrollu_hata"
+      }
+    },
+    {
+      "id": "sinirin_ustu",
+      "buyukluk": 11.0,
+      "beklenen": {
+        "davranis": "gecersiz_girdi_kontrollu_hata"
+      }
+    },
+    {
+      "id": "bos",
+      "buyukluk": null,
+      "beklenen": {
+        "davranis": "gecersiz_girdi_kontrollu_hata"
+      }
+    },
+    {
+      "id": "metin_sayi",
+      "buyukluk": "6.5",
+      "beklenen": {
+        "davranis": "sayiya_cevir_veya_kontrollu_hata",
+        "kabul_edilebilir_seviye": "guclu"
+      },
+      "not": "AFAD verisinde sayılar metin gelebilir, sistem çökmemeli"
+    },
+    {
+      "id": "metin_harf",
+      "buyukluk": "abc",
+      "beklenen": {
+        "davranis": "gecersiz_girdi_kontrollu_hata"
+      }
+    }
+  ]
+}

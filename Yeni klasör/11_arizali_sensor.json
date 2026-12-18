@@ -1,0 +1,48 @@
+{
+  "senaryo": "11_arizali_sensor",
+  "aciklama": "Bir sensör fiziksel olarak imkansız değer (99999 ppm) gönderiyor, yanındaki sensör normal. Arızalı sensör işaretlenmeli, kaçak ilan edilmemeli.",
+  "gercek_durum": "asilsiz",
+  "deprem": {
+    "buyukluk": 6.5,
+    "derinlik_km": 10,
+    "merkez": [
+      39.75,
+      39.49
+    ],
+    "zaman_utc": "2026-12-14T00:12:08Z"
+  },
+  "sensorler": [
+    {
+      "id": "S1",
+      "tip": "gaz",
+      "deger": 99999,
+      "birim": "ppm",
+      "konum": [
+        39.76,
+        39.5
+      ],
+      "zaman_utc": "2026-12-14T00:30:00Z"
+    },
+    {
+      "id": "S2",
+      "tip": "gaz",
+      "deger": 11,
+      "birim": "ppm",
+      "konum": [
+        39.76,
+        39.501
+      ],
+      "zaman_utc": "2026-12-14T00:30:05Z"
+    }
+  ],
+  "ihbarlar": [],
+  "beklenen": {
+    "olay": "gaz_kacagi",
+    "durum": "belirsiz",
+    "oncelik": "dusuk",
+    "supheli_sensorler": [
+      "S1"
+    ],
+    "teyit_gerekli": true
+  }
+}

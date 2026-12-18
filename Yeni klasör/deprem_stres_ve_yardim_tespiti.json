@@ -1,0 +1,264 @@
+{
+  "schema_version": "1.0.0",
+  "project": {
+    "name": "Deprem Sonrasi Davranis ve Yardim Ihtiyaci Gostergesi",
+    "description": "Deprem sonrasinda telefon etkilesimi ve hareket verilerinden davranissal degisimi inceleyen cevrimdisi prototip ayarlari.",
+    "prototype_only": true,
+    "supported_mvp_platform": "Android"
+  },
+  "safety_and_limits": {
+    "is_medical_device": false,
+    "diagnoses_stress_or_fainting": false,
+    "screen_activity_is_a_stress_measurement": false,
+    "inactivity_means_low_stress": false,
+    "inactivity_alone_proves_unconsciousness": false,
+    "required_output_wording": "Tahmini davranissal stres gostergesi; tibbi tani degildir.",
+    "important_note": "Telefonun kullanilmamasi; bayilma, yaralanma, telefonun baska yerde olmasi, pilin bitmesi, kisinin telefonu kullanmamayi secmesi veya olagan kullanim aliskanligi gibi pek cok nedenden kaynaklanabilir. Tek basina bayilma ya da stres kaniti sayilamaz."
+  },
+  "earthquake_trigger": {
+    "start_monitoring_when": "Uygulama deprem bildirimi aldiginda veya kullanici deprem modunu elle actiginda",
+    "monitoring_duration_minutes": 60,
+    "analysis_window_minutes": 10,
+    "recheck_interval_seconds": 60,
+    "store_data_locally": true,
+    "internet_required_for_analysis": false
+  },
+  "data_collection": {
+    "screen_events": {
+      "enabled": true,
+      "metrics": [
+        "screen_interactive_count",
+        "screen_non_interactive_count",
+        "keyguard_hidden_count",
+        "keyguard_shown_count"
+      ],
+      "android_api": "UsageStatsManager / UsageEvents",
+      "permission_note": "Kullanicinin Android ayarlarindan kullanim erisimini acmasi gerekir. Cihaz ve Android surumune gore veri erisimi degisebilir."
+    },
+    "motion_sensors": {
+      "enabled": true,
+      "preferred_sensors": [
+        "TYPE_ACCELEROMETER",
+        "TYPE_GYROSCOPE"
+      ],
+      "metrics": [
+        "movement_level",
+        "sudden_impact_candidate",
+        "stationary_duration_seconds",
+        "sensor_data_available"
+      ],
+      "sensor_note": "Hareket sensorleri yalnizca telefonun hareketini olcer; kisinin beden hareketini dogrudan olcmez. Telefon kisi uzerinde degilse yorum guvenilirligi azalir.",
+      "background_note": "Android'in arka plan sensor kisitlamalari vardir. Surekli izleme gerekiyorsa Android surumune uygun, kullaniciya gorunen ve izinleri dogru tanimlanmis bir foreground service tasarlanmalidir."
+    },
+    "optional_data": {
+      "wearable_heart_rate": {
+        "enabled": false,
+        "note": "Yalnizca kullanicinin eslestirdigi uyumlu bir giyilebilir cihaz ve acik izin varsa kullanilabilir. Kalp hizi tek basina stres veya bayilma teshisi koydurmaz."
+      },
+      "user_check_in": {
+        "enabled": true,
+        "note": "Kullaniciya iyi olup olmadigini soran kisa bir ekran gosterilir."
+      }
+    }
+  },
+  "personal_baseline": {
+    "enabled": true,
+    "learning_period_days": 7,
+    "compare_same_time_of_day": true,
+    "minimum_valid_days": 3,
+    "baseline_metrics": [
+      "screen_unlock_count_per_10_minutes",
+      "screen_interaction_count_per_10_minutes"
+    ],
+    "fallback_when_baseline_missing": "absolute_prototype_thresholds_with_low_confidence",
+    "privacy": "Ham olaylar mumkun oldugunca cihazda tutulmali; kullanici acikca izin vermedikce sunucuya gonderilmemelidir."
+  },
+  "stress_indicator": {
+    "meaning": "Telefon etkilesimindeki olağan disi artis; dogrudan psikolojik stres olcumu degildir.",
+    "output_labels": [
+      "low_behavioral_change",
+      "moderate_behavioral_change",
+      "high_behavioral_change",
+      "unknown_insufficient_data"
+    ],
+    "prototype_thresholds": {
+      "window_minutes": 10,
+      "absolute_unlock_counts": {
+        "low_max_inclusive": 2,
+        "moderate_min": 3,
+        "moderate_max_inclusive": 5,
+        "high_min": 6
+      },
+      "baseline_multiplier": {
+        "moderate_at_or_above": 1.5,
+        "high_at_or_above": 2.0
+      },
+      "minimum_unlocks_for_baseline_comparison": 3
+    },
+    "decision_rules": [
+      {
+        "when": "Unlock count is exactly 0 in the analysis window",
+        "output": "unknown_insufficient_data",
+        "confidence": "low",
+        "note": "No interaction is not evidence of low stress; run a check-in flow separately."
+      },
+      {
+        "when": "Screen event data is missing or permission is unavailable",
+        "output": "unknown_insufficient_data",
+        "confidence": "low"
+      },
+      {
+        "when": "Unlock count is at least 6 in 10 minutes OR at least 2 times the personal baseline and at least 3 unlocks",
+        "output": "high_behavioral_change",
+        "confidence": "low_to_medium"
+      },
+      {
+        "when": "Unlock count is 3 to 5 in 10 minutes OR at least 1.5 times the personal baseline and at least 3 unlocks",
+        "output": "moderate_behavioral_change",
+        "confidence": "low_to_medium"
+      },
+      {
+        "when": "Unlock count is 1 to 2 in 10 minutes and data is valid, with no strong deviation from the personal baseline",
+        "output": "low_behavioral_change",
+        "confidence": "low"
+      }
+    ],
+    "warning": "Bu sayisal esikler yalnizca ilk yazilim prototipini calistirmak icindir. Bilimsel olarak dogrulanmis stres sinirlari degildir; saha verisi ve uzman degerlendirmesiyle test edilmeden gercek stres seviyesi gibi sunulmamalidir."
+  },
+  "assistance_detection": {
+    "purpose": "Stres puanindan bagimsiz olarak olasi yardim ihtiyacini fark etmek.",
+    "possible_states": [
+      "no_assistance_signal",
+      "check_in_suggested",
+      "possible_fall",
+      "possible_unresponsive_user",
+      "unknown_device_or_sensor_data"
+    ],
+    "rules": [
+      {
+        "id": "A1",
+        "when": "Screen unlock count is zero, but there is no reliable fall or impact signal",
+        "state": "check_in_suggested",
+        "action": "Ask the user whether they are okay; do not label them unconscious and do not send an emergency alert based only on inactivity."
+      },
+      {
+        "id": "A2",
+        "when": "A sudden impact candidate is detected and is followed by unusual phone immobility",
+        "state": "possible_fall",
+        "action": "Show a full-screen check-in prompt and start a configurable response timer. Treat this only as a possible fall, because dropping the phone can create a similar signal."
+      },
+      {
+        "id": "A3",
+        "when": "Possible fall signal exists AND user does not respond to the check-in prompt before the timer expires",
+        "state": "possible_unresponsive_user",
+        "action": "Show an urgent help-needed status, activate the user's preconfigured local alarm if enabled, and queue an alert for trusted contacts if the user previously enabled this feature. Do not claim that fainting has been detected."
+      },
+      {
+        "id": "A4",
+        "when": "Motion sensor is unavailable, phone battery is critically low, or data collection is interrupted",
+        "state": "unknown_device_or_sensor_data",
+        "action": "Show that the device cannot assess the situation. Never convert missing data into a low-risk or safe result."
+      }
+    ],
+    "check_in_prompt": {
+      "message": "Iyi misiniz? Yardima ihtiyaciniz var mi?",
+      "options": [
+        "IYIYIM",
+        "YARDIMA_IHTIYACIM_VAR",
+        "YANIMDA_BIRI_VAR"
+      ],
+      "response_timeout_seconds": 30,
+      "repeat_prompt_once": true,
+      "vibration_enabled": true,
+      "sound_enabled_if_user_opted_in": true
+    },
+    "trusted_contact_alert": {
+      "enabled_by_default": false,
+      "requires_prior_user_consent": true,
+      "send_when_network_available": true,
+      "include_location_only_if_permission_and_location_are_available": true,
+      "message_template": "Deprem sonrasi cihaz olasi dusme/hareketsizlik sinyali algiladi ve kullanicidan yanit alamadi. Bu bir bayilma teshisi degildir. Lutfen kullaniciyi kontrol edin.",
+      "offline_behavior": "Alert is stored locally in a queue and is sent only when a network connection becomes available.",
+      "do_not_auto_call_emergency_services": true
+    },
+    "emergency_guidance": {
+      "country": "TR",
+      "emergency_number": "112",
+      "instruction": "Kisi bilincini kaybetmis olabilir, yarali olabilir veya ciddi tehlikedeyse yanindaki kisi 112'yi aramali. Uygulama yalnizca telefon verisinden bayilma taniyamaz."
+    }
+  },
+  "output_example": {
+    "timestamp": "2026-12-14T18:00:00+03:00",
+    "stress_indicator": {
+      "label": "unknown_insufficient_data",
+      "display_text": "Stres gostergesi hesaplanamadi",
+      "confidence": "low",
+      "reason": "Telefon etkilesimi verisi yok; bu durum dusuk stres anlamina gelmez."
+    },
+    "assistance_detection": {
+      "state": "check_in_suggested",
+      "display_text": "Kullanicinin durumunu kontrol edin",
+      "reason": "Etkilesim yok ancak olasi dusme sinyali bulunmuyor."
+    }
+  },
+  "test_cases": [
+    {
+      "id": "T1",
+      "name": "Cok sik telefon acma",
+      "inputs": {
+        "screen_unlock_count_10m": 9,
+        "baseline_unlock_count_10m": 2,
+        "sudden_impact_candidate": false,
+        "sensor_data_available": true
+      },
+      "expected": {
+        "stress_label": "high_behavioral_change",
+        "assistance_state": "no_assistance_signal"
+      }
+    },
+    {
+      "id": "T2",
+      "name": "Telefon hic acilmiyor ama dusme sinyali yok",
+      "inputs": {
+        "screen_unlock_count_10m": 0,
+        "baseline_unlock_count_10m": 2,
+        "sudden_impact_candidate": false,
+        "sensor_data_available": true
+      },
+      "expected": {
+        "stress_label": "unknown_insufficient_data",
+        "assistance_state": "check_in_suggested",
+        "note": "Sifir etkilesim dusuk stres olarak yorumlanmaz; kullanicinin durumu kontrol edilir."
+      }
+    },
+    {
+      "id": "T3",
+      "name": "Olası dusme ve yanit vermeme",
+      "inputs": {
+        "screen_unlock_count_10m": 0,
+        "sudden_impact_candidate": true,
+        "unusual_immobility_after_impact": true,
+        "check_in_responded_within_timeout": false,
+        "sensor_data_available": true
+      },
+      "expected": {
+        "stress_label": "unknown_insufficient_data",
+        "assistance_state": "possible_unresponsive_user",
+        "action": "Show urgent help-needed status and follow the user's preconfigured contact-alert settings."
+      }
+    },
+    {
+      "id": "T4",
+      "name": "Sensor verisi yok",
+      "inputs": {
+        "screen_unlock_count_10m": null,
+        "sudden_impact_candidate": null,
+        "sensor_data_available": false
+      },
+      "expected": {
+        "stress_label": "unknown_insufficient_data",
+        "assistance_state": "unknown_device_or_sensor_data"
+      }
+    }
+  ]
+}

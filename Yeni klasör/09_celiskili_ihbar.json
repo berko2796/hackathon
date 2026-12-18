@@ -1,0 +1,56 @@
+{
+  "senaryo": "09_celiskili_ihbar",
+  "aciklama": "Biri 'var', biri 'yok' diyor, sensör düşük. Sistem belirsiz demeli.",
+  "gercek_durum": "asilsiz",
+  "deprem": {
+    "buyukluk": 6.5,
+    "derinlik_km": 10,
+    "merkez": [
+      39.75,
+      39.49
+    ],
+    "zaman_utc": "2026-12-14T00:12:08Z"
+  },
+  "sensorler": [
+    {
+      "id": "S1",
+      "tip": "gaz",
+      "deger": 12,
+      "birim": "ppm",
+      "konum": [
+        39.76,
+        39.5
+      ],
+      "zaman_utc": "2026-12-14T00:30:00Z"
+    }
+  ],
+  "ihbarlar": [
+    {
+      "id": "I1",
+      "kisi_id": "K1",
+      "metin": "Gaz kaçağı var, uzaklaşın!",
+      "konum": [
+        39.76,
+        39.5
+      ],
+      "zaman_utc": "2026-12-14T00:30:20Z"
+    },
+    {
+      "id": "I2",
+      "kisi_id": "K2",
+      "metin": "Burada her şey normal, koku yok",
+      "konum": [
+        39.76,
+        39.5
+      ],
+      "zaman_utc": "2026-12-14T00:30:50Z"
+    }
+  ],
+  "beklenen": {
+    "olay": "gaz_kacagi",
+    "durum": "belirsiz",
+    "oncelik": "dusuk",
+    "guven": "dusuk",
+    "teyit_gerekli": true
+  }
+}

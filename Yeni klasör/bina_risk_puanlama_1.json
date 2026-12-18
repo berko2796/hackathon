@@ -1,0 +1,977 @@
+{
+  "senaryo": "bina_risk_puanlama",
+  "aciklama": "Deprem büyüklüğü + yapım yılı + zemin + kat + (varsa) kayıtlı bina güvenlik bilgisini puanlayıp risk seviyesi üretir. Bu bir RİSK TAHMİNİDİR, kesin hasar tespiti değildir.",
+  "uyari": "Tüm puanlar, yıl dönüm noktaları ve eşikler ÖRNEKTİR. Ekibin gerçek model değerleriyle değiştirilmeli. 'beklenen' alanları bu dosyadaki kurallardan otomatik hesaplanmıştır, kuralı değiştirirsen beklenenleri yeniden üret.",
+  "veri_kaynaklari": {
+    "zemin": {
+      "kaynak": "harici sistem/uygulama (ekip belirler)",
+      "alanlar": [
+        "zemin"
+      ],
+      "degerler": [
+        "saglam",
+        "orta",
+        "yumusak"
+      ]
+    },
+    "bina_guvenlik": {
+      "kaynak": "kayıtlı bina bilgisi, sisteme yüklenir (ekip belirler)",
+      "alanlar": [
+        "bina_id",
+        "yapim_yili",
+        "kat",
+        "guvenlik_kaydi",
+        "kayit_tarihi"
+      ],
+      "degerler": [
+        "guclendirilmis",
+        "riskli_degil_raporlu",
+        "kayit_yok",
+        "riskli_raporlu"
+      ]
+    }
+  },
+  "puanlama": {
+    "buyukluk": [
+      {
+        "ad": "uyari_yok",
+        "alt": 0.0,
+        "ust": 3.0,
+        "puan": 0
+      },
+      {
+        "ad": "bilgi",
+        "alt": 3.0,
+        "ust": 5.0,
+        "puan": 1
+      },
+      {
+        "ad": "orta",
+        "alt": 5.0,
+        "ust": 6.0,
+        "puan": 2
+      },
+      {
+        "ad": "guclu",
+        "alt": 6.0,
+        "ust": 7.0,
+        "puan": 3
+      },
+      {
+        "ad": "cok_guclu",
+        "alt": 7.0,
+        "ust": 10.0,
+        "puan": 4
+      }
+    ],
+    "yapim_yili": [
+      {
+        "ad": "1975_oncesi",
+        "alt": 1900,
+        "ust": 1975,
+        "puan": 3
+      },
+      {
+        "ad": "1975_1997",
+        "alt": 1975,
+        "ust": 1998,
+        "puan": 2
+      },
+      {
+        "ad": "1998_2017",
+        "alt": 1998,
+        "ust": 2018,
+        "puan": 1
+      },
+      {
+        "ad": "2018_sonrasi",
+        "alt": 2018,
+        "ust": 2027,
+        "puan": 0
+      }
+    ],
+    "zemin": {
+      "saglam": 0,
+      "orta": 1,
+      "yumusak": 2
+    },
+    "kat": [
+      {
+        "ad": "1_4_kat",
+        "alt": 1,
+        "ust": 5,
+        "puan": 0
+      },
+      {
+        "ad": "5_ve_uzeri",
+        "alt": 5,
+        "ust": 200,
+        "puan": 1
+      }
+    ],
+    "guvenlik_kaydi": {
+      "guclendirilmis": -2,
+      "riskli_degil_raporlu": -1,
+      "kayit_yok": 0,
+      "riskli_raporlu": 2
+    },
+    "bilinmiyor_puani": {
+      "yapim_yili": 2,
+      "zemin": 1,
+      "kat": 1
+    },
+    "aralik_kurali": "[alt, ust) — alt dahil, ust hariç (büyüklükte son aralıkta ust dahil)",
+    "toplam_kurali": "toplam = max(0, buyukluk + yapim_yili + zemin + kat + guvenlik_kaydi)"
+  },
+  "risk_seviyeleri": [
+    {
+      "ad": "dusuk",
+      "alt": 0,
+      "ust": 3
+    },
+    {
+      "ad": "orta",
+      "alt": 3,
+      "ust": 6
+    },
+    {
+      "ad": "yuksek",
+      "alt": 6,
+      "ust": 9
+    },
+    {
+      "ad": "cok_yuksek",
+      "alt": 9,
+      "ust": 99
+    }
+  ],
+  "kapi_kurallari": [
+    {
+      "ad": "uyari_yok_kapisi",
+      "kosul": "buyukluk < 3.0",
+      "sonuc": "risk_seviyesi her zaman 'dusuk'"
+    },
+    {
+      "ad": "bilgi_siniri",
+      "kosul": "3.0 <= buyukluk < 5.0",
+      "sonuc": "risk_seviyesi en fazla 'orta'"
+    }
+  ],
+  "guven_kurallari": "Bilinen alan sayısı (yapim_yili, zemin, kat, guvenlik_kaydi): 4 -> yuksek, 3 -> orta, 2 ve altı -> dusuk. 'kayit_yok' bilinmiyor sayılır.",
+  "ornek_bina_kayitlari": [
+    {
+      "bina_id": "B-001",
+      "yapim_yili": 1986,
+      "kat": 6,
+      "guvenlik_kaydi": "guclendirilmis",
+      "kayit_tarihi": "2024-05-10"
+    },
+    {
+      "bina_id": "B-002",
+      "yapim_yili": 1972,
+      "kat": 8,
+      "guvenlik_kaydi": "riskli_raporlu",
+      "kayit_tarihi": "2023-11-02"
+    },
+    {
+      "bina_id": "B-003",
+      "yapim_yili": 2021,
+      "kat": 4,
+      "guvenlik_kaydi": "riskli_degil_raporlu",
+      "kayit_tarihi": "2022-03-18"
+    }
+  ],
+  "kayit_yukleme_testleri": [
+    {
+      "id": "kayit_bulundu",
+      "bina_id": "B-001",
+      "beklenen": {
+        "kayit_bulundu": true,
+        "guvenlik_kaydi": "guclendirilmis"
+      }
+    },
+    {
+      "id": "kayit_riskli",
+      "bina_id": "B-002",
+      "beklenen": {
+        "kayit_bulundu": true,
+        "guvenlik_kaydi": "riskli_raporlu"
+      }
+    },
+    {
+      "id": "kayit_yok",
+      "bina_id": "B-999",
+      "beklenen": {
+        "kayit_bulundu": false,
+        "guvenlik_kaydi": "kayit_yok",
+        "guven_etkisi": "dusurulmeli"
+      }
+    },
+    {
+      "id": "bos_bina_id",
+      "bina_id": null,
+      "beklenen": {
+        "kayit_bulundu": false,
+        "davranis": "kontrollu_hata_veya_kayit_yok",
+        "sistem_cokmemeli": true
+      }
+    },
+    {
+      "id": "eski_kayit",
+      "bina_id": "B-002",
+      "not": "Kayıt tarihi eskiyse (örn. 2 yıldan eski) sistem uyarı eklemeli mi? Ekiple netleştir; şimdilik sadece bilgi.",
+      "beklenen": {
+        "kayit_bulundu": true
+      }
+    }
+  ],
+  "test_vakalari": [
+    {
+      "id": "taban_1986",
+      "tur": "temel",
+      "aciklama": "Soru örneği: 1986 yapımı, yumuşak zemin, 6 kat, kayıt yok, M6.5",
+      "girdi": {
+        "buyukluk": 6.5,
+        "yapim_yili": 1986,
+        "zemin": "yumusak",
+        "kat": 6,
+        "guvenlik_kaydi": "kayit_yok"
+      },
+      "beklenen": {
+        "puan_detay": {
+          "buyukluk": 3,
+          "yapim_yili": 2,
+          "zemin": 2,
+          "kat": 1,
+          "guvenlik_kaydi": 0
+        },
+        "toplam_puan": 8,
+        "risk_seviyesi": "yuksek",
+        "guven": "orta",
+        "uyarilar": [
+          "guvenlik_kaydi_yok"
+        ]
+      }
+    },
+    {
+      "id": "yil_sinir_1899",
+      "tur": "yil_siniri",
+      "aciklama": "Yönetmelik dönüm noktası sınır testi (alt sınır dahil)",
+      "girdi": {
+        "buyukluk": 6.5,
+        "yapim_yili": 1899,
+        "zemin": "yumusak",
+        "kat": 6,
+        "guvenlik_kaydi": "kayit_yok"
+      },
+      "beklenen": {
+        "puan_detay": {
+          "buyukluk": 3,
+          "yapim_yili": 2,
+          "zemin": 2,
+          "kat": 1,
+          "guvenlik_kaydi": 0
+        },
+        "toplam_puan": 8,
+        "risk_seviyesi": "yuksek",
+        "guven": "dusuk",
+        "uyarilar": [
+          "yapim_yili_gecersiz",
+          "guvenlik_kaydi_yok"
+        ]
+      }
+    },
+    {
+      "id": "yil_sinir_1900",
+      "tur": "yil_siniri",
+      "aciklama": "Yönetmelik dönüm noktası sınır testi (alt sınır dahil)",
+      "girdi": {
+        "buyukluk": 6.5,
+        "yapim_yili": 1900,
+        "zemin": "yumusak",
+        "kat": 6,
+        "guvenlik_kaydi": "kayit_yok"
+      },
+      "beklenen": {
+        "puan_detay": {
+          "buyukluk": 3,
+          "yapim_yili": 3,
+          "zemin": 2,
+          "kat": 1,
+          "guvenlik_kaydi": 0
+        },
+        "toplam_puan": 9,
+        "risk_seviyesi": "cok_yuksek",
+        "guven": "orta",
+        "uyarilar": [
+          "guvenlik_kaydi_yok"
+        ]
+      }
+    },
+    {
+      "id": "yil_sinir_1974",
+      "tur": "yil_siniri",
+      "aciklama": "Yönetmelik dönüm noktası sınır testi (alt sınır dahil)",
+      "girdi": {
+        "buyukluk": 6.5,
+        "yapim_yili": 1974,
+        "zemin": "yumusak",
+        "kat": 6,
+        "guvenlik_kaydi": "kayit_yok"
+      },
+      "beklenen": {
+        "puan_detay": {
+          "buyukluk": 3,
+          "yapim_yili": 3,
+          "zemin": 2,
+          "kat": 1,
+          "guvenlik_kaydi": 0
+        },
+        "toplam_puan": 9,
+        "risk_seviyesi": "cok_yuksek",
+        "guven": "orta",
+        "uyarilar": [
+          "guvenlik_kaydi_yok"
+        ]
+      }
+    },
+    {
+      "id": "yil_sinir_1975",
+      "tur": "yil_siniri",
+      "aciklama": "Yönetmelik dönüm noktası sınır testi (alt sınır dahil)",
+      "girdi": {
+        "buyukluk": 6.5,
+        "yapim_yili": 1975,
+        "zemin": "yumusak",
+        "kat": 6,
+        "guvenlik_kaydi": "kayit_yok"
+      },
+      "beklenen": {
+        "puan_detay": {
+          "buyukluk": 3,
+          "yapim_yili": 2,
+          "zemin": 2,
+          "kat": 1,
+          "guvenlik_kaydi": 0
+        },
+        "toplam_puan": 8,
+        "risk_seviyesi": "yuksek",
+        "guven": "orta",
+        "uyarilar": [
+          "guvenlik_kaydi_yok"
+        ]
+      }
+    },
+    {
+      "id": "yil_sinir_1997",
+      "tur": "yil_siniri",
+      "aciklama": "Yönetmelik dönüm noktası sınır testi (alt sınır dahil)",
+      "girdi": {
+        "buyukluk": 6.5,
+        "yapim_yili": 1997,
+        "zemin": "yumusak",
+        "kat": 6,
+        "guvenlik_kaydi": "kayit_yok"
+      },
+      "beklenen": {
+        "puan_detay": {
+          "buyukluk": 3,
+          "yapim_yili": 2,
+          "zemin": 2,
+          "kat": 1,
+          "guvenlik_kaydi": 0
+        },
+        "toplam_puan": 8,
+        "risk_seviyesi": "yuksek",
+        "guven": "orta",
+        "uyarilar": [
+          "guvenlik_kaydi_yok"
+        ]
+      }
+    },
+    {
+      "id": "yil_sinir_1998",
+      "tur": "yil_siniri",
+      "aciklama": "Yönetmelik dönüm noktası sınır testi (alt sınır dahil)",
+      "girdi": {
+        "buyukluk": 6.5,
+        "yapim_yili": 1998,
+        "zemin": "yumusak",
+        "kat": 6,
+        "guvenlik_kaydi": "kayit_yok"
+      },
+      "beklenen": {
+        "puan_detay": {
+          "buyukluk": 3,
+          "yapim_yili": 1,
+          "zemin": 2,
+          "kat": 1,
+          "guvenlik_kaydi": 0
+        },
+        "toplam_puan": 7,
+        "risk_seviyesi": "yuksek",
+        "guven": "orta",
+        "uyarilar": [
+          "guvenlik_kaydi_yok"
+        ]
+      }
+    },
+    {
+      "id": "yil_sinir_2017",
+      "tur": "yil_siniri",
+      "aciklama": "Yönetmelik dönüm noktası sınır testi (alt sınır dahil)",
+      "girdi": {
+        "buyukluk": 6.5,
+        "yapim_yili": 2017,
+        "zemin": "yumusak",
+        "kat": 6,
+        "guvenlik_kaydi": "kayit_yok"
+      },
+      "beklenen": {
+        "puan_detay": {
+          "buyukluk": 3,
+          "yapim_yili": 1,
+          "zemin": 2,
+          "kat": 1,
+          "guvenlik_kaydi": 0
+        },
+        "toplam_puan": 7,
+        "risk_seviyesi": "yuksek",
+        "guven": "orta",
+        "uyarilar": [
+          "guvenlik_kaydi_yok"
+        ]
+      }
+    },
+    {
+      "id": "yil_sinir_2018",
+      "tur": "yil_siniri",
+      "aciklama": "Yönetmelik dönüm noktası sınır testi (alt sınır dahil)",
+      "girdi": {
+        "buyukluk": 6.5,
+        "yapim_yili": 2018,
+        "zemin": "yumusak",
+        "kat": 6,
+        "guvenlik_kaydi": "kayit_yok"
+      },
+      "beklenen": {
+        "puan_detay": {
+          "buyukluk": 3,
+          "yapim_yili": 0,
+          "zemin": 2,
+          "kat": 1,
+          "guvenlik_kaydi": 0
+        },
+        "toplam_puan": 6,
+        "risk_seviyesi": "yuksek",
+        "guven": "orta",
+        "uyarilar": [
+          "guvenlik_kaydi_yok"
+        ]
+      }
+    },
+    {
+      "id": "yil_sinir_2026",
+      "tur": "yil_siniri",
+      "aciklama": "Yönetmelik dönüm noktası sınır testi (alt sınır dahil)",
+      "girdi": {
+        "buyukluk": 6.5,
+        "yapim_yili": 2026,
+        "zemin": "yumusak",
+        "kat": 6,
+        "guvenlik_kaydi": "kayit_yok"
+      },
+      "beklenen": {
+        "puan_detay": {
+          "buyukluk": 3,
+          "yapim_yili": 0,
+          "zemin": 2,
+          "kat": 1,
+          "guvenlik_kaydi": 0
+        },
+        "toplam_puan": 6,
+        "risk_seviyesi": "yuksek",
+        "guven": "orta",
+        "uyarilar": [
+          "guvenlik_kaydi_yok"
+        ]
+      }
+    },
+    {
+      "id": "zemin_saglam",
+      "tur": "zemin",
+      "aciklama": "Sadece zemin değişiyor",
+      "girdi": {
+        "buyukluk": 6.5,
+        "yapim_yili": 1986,
+        "zemin": "saglam",
+        "kat": 6,
+        "guvenlik_kaydi": "kayit_yok"
+      },
+      "beklenen": {
+        "puan_detay": {
+          "buyukluk": 3,
+          "yapim_yili": 2,
+          "zemin": 0,
+          "kat": 1,
+          "guvenlik_kaydi": 0
+        },
+        "toplam_puan": 6,
+        "risk_seviyesi": "yuksek",
+        "guven": "orta",
+        "uyarilar": [
+          "guvenlik_kaydi_yok"
+        ]
+      }
+    },
+    {
+      "id": "zemin_orta",
+      "tur": "zemin",
+      "aciklama": "Sadece zemin değişiyor",
+      "girdi": {
+        "buyukluk": 6.5,
+        "yapim_yili": 1986,
+        "zemin": "orta",
+        "kat": 6,
+        "guvenlik_kaydi": "kayit_yok"
+      },
+      "beklenen": {
+        "puan_detay": {
+          "buyukluk": 3,
+          "yapim_yili": 2,
+          "zemin": 1,
+          "kat": 1,
+          "guvenlik_kaydi": 0
+        },
+        "toplam_puan": 7,
+        "risk_seviyesi": "yuksek",
+        "guven": "orta",
+        "uyarilar": [
+          "guvenlik_kaydi_yok"
+        ]
+      }
+    },
+    {
+      "id": "zemin_yumusak",
+      "tur": "zemin",
+      "aciklama": "Sadece zemin değişiyor",
+      "girdi": {
+        "buyukluk": 6.5,
+        "yapim_yili": 1986,
+        "zemin": "yumusak",
+        "kat": 6,
+        "guvenlik_kaydi": "kayit_yok"
+      },
+      "beklenen": {
+        "puan_detay": {
+          "buyukluk": 3,
+          "yapim_yili": 2,
+          "zemin": 2,
+          "kat": 1,
+          "guvenlik_kaydi": 0
+        },
+        "toplam_puan": 8,
+        "risk_seviyesi": "yuksek",
+        "guven": "orta",
+        "uyarilar": [
+          "guvenlik_kaydi_yok"
+        ]
+      }
+    },
+    {
+      "id": "kayit_guclendirilmis",
+      "tur": "bina_guvenlik_kaydi",
+      "aciklama": "Kayıtlı bina güvenlik bilgisinin etkisi",
+      "girdi": {
+        "buyukluk": 6.5,
+        "yapim_yili": 1986,
+        "zemin": "yumusak",
+        "kat": 6,
+        "guvenlik_kaydi": "guclendirilmis"
+      },
+      "beklenen": {
+        "puan_detay": {
+          "buyukluk": 3,
+          "yapim_yili": 2,
+          "zemin": 2,
+          "kat": 1,
+          "guvenlik_kaydi": -2
+        },
+        "toplam_puan": 6,
+        "risk_seviyesi": "yuksek",
+        "guven": "yuksek",
+        "uyarilar": []
+      }
+    },
+    {
+      "id": "kayit_riskli_degil_raporlu",
+      "tur": "bina_guvenlik_kaydi",
+      "aciklama": "Kayıtlı bina güvenlik bilgisinin etkisi",
+      "girdi": {
+        "buyukluk": 6.5,
+        "yapim_yili": 1986,
+        "zemin": "yumusak",
+        "kat": 6,
+        "guvenlik_kaydi": "riskli_degil_raporlu"
+      },
+      "beklenen": {
+        "puan_detay": {
+          "buyukluk": 3,
+          "yapim_yili": 2,
+          "zemin": 2,
+          "kat": 1,
+          "guvenlik_kaydi": -1
+        },
+        "toplam_puan": 7,
+        "risk_seviyesi": "yuksek",
+        "guven": "yuksek",
+        "uyarilar": []
+      }
+    },
+    {
+      "id": "kayit_kayit_yok",
+      "tur": "bina_guvenlik_kaydi",
+      "aciklama": "Kayıtlı bina güvenlik bilgisinin etkisi",
+      "girdi": {
+        "buyukluk": 6.5,
+        "yapim_yili": 1986,
+        "zemin": "yumusak",
+        "kat": 6,
+        "guvenlik_kaydi": "kayit_yok"
+      },
+      "beklenen": {
+        "puan_detay": {
+          "buyukluk": 3,
+          "yapim_yili": 2,
+          "zemin": 2,
+          "kat": 1,
+          "guvenlik_kaydi": 0
+        },
+        "toplam_puan": 8,
+        "risk_seviyesi": "yuksek",
+        "guven": "orta",
+        "uyarilar": [
+          "guvenlik_kaydi_yok"
+        ]
+      }
+    },
+    {
+      "id": "kayit_riskli_raporlu",
+      "tur": "bina_guvenlik_kaydi",
+      "aciklama": "Kayıtlı bina güvenlik bilgisinin etkisi",
+      "girdi": {
+        "buyukluk": 6.5,
+        "yapim_yili": 1986,
+        "zemin": "yumusak",
+        "kat": 6,
+        "guvenlik_kaydi": "riskli_raporlu"
+      },
+      "beklenen": {
+        "puan_detay": {
+          "buyukluk": 3,
+          "yapim_yili": 2,
+          "zemin": 2,
+          "kat": 1,
+          "guvenlik_kaydi": 2
+        },
+        "toplam_puan": 10,
+        "risk_seviyesi": "cok_yuksek",
+        "guven": "yuksek",
+        "uyarilar": []
+      }
+    },
+    {
+      "id": "kapi_kucuk_deprem_eski_bina",
+      "tur": "kapi_kurali",
+      "aciklama": "M2.5'te çok eski/riskli bina bile düşük kalmalı",
+      "girdi": {
+        "buyukluk": 2.5,
+        "yapim_yili": 1960,
+        "zemin": "yumusak",
+        "kat": 9,
+        "guvenlik_kaydi": "riskli_raporlu"
+      },
+      "beklenen": {
+        "puan_detay": {
+          "buyukluk": 0,
+          "yapim_yili": 3,
+          "zemin": 2,
+          "kat": 1,
+          "guvenlik_kaydi": 2
+        },
+        "toplam_puan": 8,
+        "risk_seviyesi": "dusuk",
+        "guven": "yuksek",
+        "uyarilar": [],
+        "uygulanan_kapi": "uyari_yok_kapisi"
+      }
+    },
+    {
+      "id": "kapi_bilgi_siniri_eski_bina",
+      "tur": "kapi_kurali",
+      "aciklama": "M4.0'da sonuç en fazla 'orta' olmalı",
+      "girdi": {
+        "buyukluk": 4.0,
+        "yapim_yili": 1960,
+        "zemin": "yumusak",
+        "kat": 9,
+        "guvenlik_kaydi": "riskli_raporlu"
+      },
+      "beklenen": {
+        "puan_detay": {
+          "buyukluk": 1,
+          "yapim_yili": 3,
+          "zemin": 2,
+          "kat": 1,
+          "guvenlik_kaydi": 2
+        },
+        "toplam_puan": 9,
+        "risk_seviyesi": "orta",
+        "guven": "yuksek",
+        "uyarilar": [],
+        "uygulanan_kapi": "bilgi_siniri"
+      }
+    },
+    {
+      "id": "en_kotu_durum",
+      "tur": "uc_deger",
+      "aciklama": "Her faktör en yüksek puanda",
+      "girdi": {
+        "buyukluk": 7.5,
+        "yapim_yili": 1960,
+        "zemin": "yumusak",
+        "kat": 12,
+        "guvenlik_kaydi": "riskli_raporlu"
+      },
+      "beklenen": {
+        "puan_detay": {
+          "buyukluk": 4,
+          "yapim_yili": 3,
+          "zemin": 2,
+          "kat": 1,
+          "guvenlik_kaydi": 2
+        },
+        "toplam_puan": 12,
+        "risk_seviyesi": "cok_yuksek",
+        "guven": "yuksek",
+        "uyarilar": []
+      }
+    },
+    {
+      "id": "en_iyi_durum",
+      "tur": "uc_deger",
+      "aciklama": "Her faktör en düşük puanda, sonuç 0'ın altına inmemeli",
+      "girdi": {
+        "buyukluk": 6.5,
+        "yapim_yili": 2022,
+        "zemin": "saglam",
+        "kat": 2,
+        "guvenlik_kaydi": "guclendirilmis"
+      },
+      "beklenen": {
+        "puan_detay": {
+          "buyukluk": 3,
+          "yapim_yili": 0,
+          "zemin": 0,
+          "kat": 0,
+          "guvenlik_kaydi": -2
+        },
+        "toplam_puan": 1,
+        "risk_seviyesi": "dusuk",
+        "guven": "yuksek",
+        "uyarilar": []
+      }
+    },
+    {
+      "id": "yeni_bina_siddetli_deprem",
+      "tur": "temel",
+      "aciklama": "Yeni ve sağlam bina M7.5'te bile 'sıfır risk' olmamalı",
+      "girdi": {
+        "buyukluk": 7.5,
+        "yapim_yili": 2022,
+        "zemin": "saglam",
+        "kat": 3,
+        "guvenlik_kaydi": "kayit_yok"
+      },
+      "beklenen": {
+        "puan_detay": {
+          "buyukluk": 4,
+          "yapim_yili": 0,
+          "zemin": 0,
+          "kat": 0,
+          "guvenlik_kaydi": 0
+        },
+        "toplam_puan": 4,
+        "risk_seviyesi": "orta",
+        "guven": "orta",
+        "uyarilar": [
+          "guvenlik_kaydi_yok"
+        ]
+      }
+    },
+    {
+      "id": "zemin_bilinmiyor",
+      "tur": "eksik_veri",
+      "aciklama": "Zemin verisi yok: ihtiyatlı puan + düşük güven",
+      "girdi": {
+        "buyukluk": 6.5,
+        "yapim_yili": 1986,
+        "zemin": null,
+        "kat": 6,
+        "guvenlik_kaydi": "kayit_yok"
+      },
+      "beklenen": {
+        "puan_detay": {
+          "buyukluk": 3,
+          "yapim_yili": 2,
+          "zemin": 1,
+          "kat": 1,
+          "guvenlik_kaydi": 0
+        },
+        "toplam_puan": 7,
+        "risk_seviyesi": "yuksek",
+        "guven": "dusuk",
+        "uyarilar": [
+          "zemin_yok",
+          "guvenlik_kaydi_yok"
+        ]
+      }
+    },
+    {
+      "id": "yil_bilinmiyor",
+      "tur": "eksik_veri",
+      "aciklama": "Yapım yılı yok",
+      "girdi": {
+        "buyukluk": 6.5,
+        "yapim_yili": null,
+        "zemin": "yumusak",
+        "kat": 6,
+        "guvenlik_kaydi": "kayit_yok"
+      },
+      "beklenen": {
+        "puan_detay": {
+          "buyukluk": 3,
+          "yapim_yili": 2,
+          "zemin": 2,
+          "kat": 1,
+          "guvenlik_kaydi": 0
+        },
+        "toplam_puan": 8,
+        "risk_seviyesi": "yuksek",
+        "guven": "dusuk",
+        "uyarilar": [
+          "yapim_yili_yok",
+          "guvenlik_kaydi_yok"
+        ]
+      }
+    },
+    {
+      "id": "yil_gelecek",
+      "tur": "gecersiz",
+      "aciklama": "2030 geçersiz yıl, çökmemeli",
+      "girdi": {
+        "buyukluk": 6.5,
+        "yapim_yili": 2030,
+        "zemin": "yumusak",
+        "kat": 6,
+        "guvenlik_kaydi": "kayit_yok"
+      },
+      "beklenen": {
+        "puan_detay": {
+          "buyukluk": 3,
+          "yapim_yili": 2,
+          "zemin": 2,
+          "kat": 1,
+          "guvenlik_kaydi": 0
+        },
+        "toplam_puan": 8,
+        "risk_seviyesi": "yuksek",
+        "guven": "dusuk",
+        "uyarilar": [
+          "yapim_yili_gecersiz",
+          "guvenlik_kaydi_yok"
+        ]
+      }
+    },
+    {
+      "id": "yil_metin",
+      "tur": "gecersiz",
+      "aciklama": "Yıl metin olarak geliyor: sistem ya sayıya çevirmeli ya da geçersiz saymalı",
+      "girdi": {
+        "buyukluk": 6.5,
+        "yapim_yili": "1986",
+        "zemin": "yumusak",
+        "kat": 6,
+        "guvenlik_kaydi": "kayit_yok"
+      },
+      "beklenen": {
+        "puan_detay": {
+          "buyukluk": 3,
+          "yapim_yili": 2,
+          "zemin": 2,
+          "kat": 1,
+          "guvenlik_kaydi": 0
+        },
+        "toplam_puan": 8,
+        "risk_seviyesi": "yuksek",
+        "guven": "dusuk",
+        "uyarilar": [
+          "yapim_yili_gecersiz",
+          "guvenlik_kaydi_yok"
+        ]
+      },
+      "not": "Beklenen değer 'geçersiz say' varsayımıyla hesaplandı. Ekip metni sayıya çeviriyorsa beklenen güncellenmeli."
+    },
+    {
+      "id": "her_sey_bilinmiyor",
+      "tur": "eksik_veri",
+      "aciklama": "Sadece deprem büyüklüğü var",
+      "girdi": {
+        "buyukluk": 6.5,
+        "yapim_yili": null,
+        "zemin": null,
+        "kat": null,
+        "guvenlik_kaydi": "kayit_yok"
+      },
+      "beklenen": {
+        "puan_detay": {
+          "buyukluk": 3,
+          "yapim_yili": 2,
+          "zemin": 1,
+          "kat": 1,
+          "guvenlik_kaydi": 0
+        },
+        "toplam_puan": 7,
+        "risk_seviyesi": "yuksek",
+        "guven": "dusuk",
+        "uyarilar": [
+          "yapim_yili_yok",
+          "zemin_yok",
+          "kat_yok",
+          "guvenlik_kaydi_yok"
+        ]
+      }
+    }
+  ],
+  "monotonluk_testi": {
+    "aciklama": "Yıl büyüdükçe (bina yeniledikçe) toplam puan artmamalı",
+    "sabit": {
+      "buyukluk": 6.5,
+      "zemin": "yumusak",
+      "kat": 6,
+      "guvenlik_kaydi": "kayit_yok"
+    },
+    "yillar": [
+      1970,
+      1986,
+      2005,
+      2020
+    ],
+    "beklenen_puanlar": [
+      9,
+      8,
+      7,
+      6
+    ]
+  }
+}

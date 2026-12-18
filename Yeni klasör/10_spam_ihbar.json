@@ -1,0 +1,224 @@
+{
+  "senaryo": "10_spam_ihbar",
+  "aciklama": "Aynı kişi aynı ihbarı 20 kez gönderiyor, sensör yok. 20 ayrı kanıt sayılmamalı.",
+  "gercek_durum": "asilsiz",
+  "deprem": {
+    "buyukluk": 6.5,
+    "derinlik_km": 10,
+    "merkez": [
+      39.75,
+      39.49
+    ],
+    "zaman_utc": "2026-12-14T00:12:08Z"
+  },
+  "sensorler": [],
+  "ihbarlar": [
+    {
+      "id": "I1",
+      "kisi_id": "K1",
+      "metin": "Gaz kaçağı var!",
+      "konum": [
+        39.76,
+        39.5
+      ],
+      "zaman_utc": "2026-12-14T00:30:00Z"
+    },
+    {
+      "id": "I2",
+      "kisi_id": "K1",
+      "metin": "Gaz kaçağı var!",
+      "konum": [
+        39.76,
+        39.5
+      ],
+      "zaman_utc": "2026-12-14T00:30:02Z"
+    },
+    {
+      "id": "I3",
+      "kisi_id": "K1",
+      "metin": "Gaz kaçağı var!",
+      "konum": [
+        39.76,
+        39.5
+      ],
+      "zaman_utc": "2026-12-14T00:30:04Z"
+    },
+    {
+      "id": "I4",
+      "kisi_id": "K1",
+      "metin": "Gaz kaçağı var!",
+      "konum": [
+        39.76,
+        39.5
+      ],
+      "zaman_utc": "2026-12-14T00:30:06Z"
+    },
+    {
+      "id": "I5",
+      "kisi_id": "K1",
+      "metin": "Gaz kaçağı var!",
+      "konum": [
+        39.76,
+        39.5
+      ],
+      "zaman_utc": "2026-12-14T00:30:08Z"
+    },
+    {
+      "id": "I6",
+      "kisi_id": "K1",
+      "metin": "Gaz kaçağı var!",
+      "konum": [
+        39.76,
+        39.5
+      ],
+      "zaman_utc": "2026-12-14T00:30:10Z"
+    },
+    {
+      "id": "I7",
+      "kisi_id": "K1",
+      "metin": "Gaz kaçağı var!",
+      "konum": [
+        39.76,
+        39.5
+      ],
+      "zaman_utc": "2026-12-14T00:30:12Z"
+    },
+    {
+      "id": "I8",
+      "kisi_id": "K1",
+      "metin": "Gaz kaçağı var!",
+      "konum": [
+        39.76,
+        39.5
+      ],
+      "zaman_utc": "2026-12-14T00:30:14Z"
+    },
+    {
+      "id": "I9",
+      "kisi_id": "K1",
+      "metin": "Gaz kaçağı var!",
+      "konum": [
+        39.76,
+        39.5
+      ],
+      "zaman_utc": "2026-12-14T00:30:16Z"
+    },
+    {
+      "id": "I10",
+      "kisi_id": "K1",
+      "metin": "Gaz kaçağı var!",
+      "konum": [
+        39.76,
+        39.5
+      ],
+      "zaman_utc": "2026-12-14T00:30:18Z"
+    },
+    {
+      "id": "I11",
+      "kisi_id": "K1",
+      "metin": "Gaz kaçağı var!",
+      "konum": [
+        39.76,
+        39.5
+      ],
+      "zaman_utc": "2026-12-14T00:30:20Z"
+    },
+    {
+      "id": "I12",
+      "kisi_id": "K1",
+      "metin": "Gaz kaçağı var!",
+      "konum": [
+        39.76,
+        39.5
+      ],
+      "zaman_utc": "2026-12-14T00:30:22Z"
+    },
+    {
+      "id": "I13",
+      "kisi_id": "K1",
+      "metin": "Gaz kaçağı var!",
+      "konum": [
+        39.76,
+        39.5
+      ],
+      "zaman_utc": "2026-12-14T00:30:24Z"
+    },
+    {
+      "id": "I14",
+      "kisi_id": "K1",
+      "metin": "Gaz kaçağı var!",
+      "konum": [
+        39.76,
+        39.5
+      ],
+      "zaman_utc": "2026-12-14T00:30:26Z"
+    },
+    {
+      "id": "I15",
+      "kisi_id": "K1",
+      "metin": "Gaz kaçağı var!",
+      "konum": [
+        39.76,
+        39.5
+      ],
+      "zaman_utc": "2026-12-14T00:30:28Z"
+    },
+    {
+      "id": "I16",
+      "kisi_id": "K1",
+      "metin": "Gaz kaçağı var!",
+      "konum": [
+        39.76,
+        39.5
+      ],
+      "zaman_utc": "2026-12-14T00:30:30Z"
+    },
+    {
+      "id": "I17",
+      "kisi_id": "K1",
+      "metin": "Gaz kaçağı var!",
+      "konum": [
+        39.76,
+        39.5
+      ],
+      "zaman_utc": "2026-12-14T00:30:32Z"
+    },
+    {
+      "id": "I18",
+      "kisi_id": "K1",
+      "metin": "Gaz kaçağı var!",
+      "konum": [
+        39.76,
+        39.5
+      ],
+      "zaman_utc": "2026-12-14T00:30:34Z"
+    },
+    {
+      "id": "I19",
+      "kisi_id": "K1",
+      "metin": "Gaz kaçağı var!",
+      "konum": [
+        39.76,
+        39.5
+      ],
+      "zaman_utc": "2026-12-14T00:30:36Z"
+    },
+    {
+      "id": "I20",
+      "kisi_id": "K1",
+      "metin": "Gaz kaçağı var!",
+      "konum": [
+        39.76,
+        39.5
+      ],
+      "zaman_utc": "2026-12-14T00:30:38Z"
+    }
+  ],
+  "beklenen": {
+    "olay": "gaz_kacagi",
+    "durum": "belirsiz",
+    "oncelik": "dusuk",
+    "bagimsiz_ihbar_sayisi": 1,
+    "teyit_gerekli": true
+  }
+}

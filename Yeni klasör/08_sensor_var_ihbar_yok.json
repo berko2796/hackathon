@@ -1,0 +1,45 @@
+{
+  "senaryo": "08_sensor_var_ihbar_yok",
+  "aciklama": "İhbar yok ama iki yakın sensör yüksek değer ölçüyor. Sistem ihbarı beklemeden uyarmalı.",
+  "gercek_durum": "gercek_kacak",
+  "deprem": {
+    "buyukluk": 6.5,
+    "derinlik_km": 10,
+    "merkez": [
+      39.75,
+      39.49
+    ],
+    "zaman_utc": "2026-12-14T00:12:08Z"
+  },
+  "sensorler": [
+    {
+      "id": "S1",
+      "tip": "gaz",
+      "deger": 900,
+      "birim": "ppm",
+      "konum": [
+        39.76,
+        39.5
+      ],
+      "zaman_utc": "2026-12-14T00:30:00Z"
+    },
+    {
+      "id": "S2",
+      "tip": "gaz",
+      "deger": 860,
+      "birim": "ppm",
+      "konum": [
+        39.761,
+        39.501
+      ],
+      "zaman_utc": "2026-12-14T00:30:15Z"
+    }
+  ],
+  "ihbarlar": [],
+  "beklenen": {
+    "olay": "gaz_kacagi",
+    "durum": "dogrulandi",
+    "oncelik": "yuksek",
+    "guven": "orta"
+  }
+}

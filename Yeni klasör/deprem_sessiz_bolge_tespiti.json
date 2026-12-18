@@ -1,0 +1,185 @@
+{
+  "proje_adi": "Deprem Sonrasi Sessiz Bolge Tespiti",
+  "surum": "1.0.0",
+  "dil": "tr",
+  "amac": "Depremden sonra yardim bildirimi gelmeyen veya veri akisinin kesildigi, ancak deprem etkisi nedeniyle kontrol edilmesi gerekebilecek bolgeleri belirlemek.",
+  "kritik_guvenlik_notu": "Bir bolgeden yardim bildirimi gelmemesi, orada kimsenin yardima ihtiyaci olmadigi anlamina gelmez. Ayni sekilde veri akisinin kesilmesi de tek basina enkaz veya mahsur kalma kaniti degildir. Sistem tani koymaz ve kurtarma karari vermez; insan ekiplerinin kontrol etmesi gereken bolgeleri onceliklendirir.",
+  "calisma_ilkeleri": {
+    "cevrimdisi_calisma": true,
+    "cevrimdisi_aciklama": "Son deprem bilgisi, bolge bilgileri ve son bilinen veri durumu cihazda saklanir. Baglanti yokken analiz mevcut yerel verilerle yapilir. Yeni ihbarlar ve olcumler kuyruga alinir, baglanti geldiginde zaman damgalariyla sunucuya gonderilir.",
+    "gizlilik": [
+      "Mumkun oldugunda kisi bazli konum yerine mahalle veya bolge duzeyinde toplulastirilmis veri kullan.",
+      "Telefon hareketi veya ekran etkinligi verilerini yalnizca acik kullanici izniyle ve amacla sinirli olarak kullan.",
+      "Kisisel telefon kimliklerini sessiz bolge puanina dahil etme; tekrar eden cihaz verilerini anonimlestirerek toplulastir.",
+      "Gerekli olmayan kisisel verileri saklama."
+    ],
+    "insan_denetimi": "Yuksek veya kritik oncelikli bolgeler, saha ekiplerine kesin hasar ya da mahsur kalma bilgisi olarak degil, kontrol onerisi olarak gosterilir. Mumkun olan en kisa surede yetkili ekip veya guvenilir kaynak tarafindan dogrulanir."
+  },
+  "bolge_veri_modeli": {
+    "zorunlu_alanlar": {
+      "bolge_id": "Bolgeyi benzersiz tanimlayan kod",
+      "bolge_adi": "Ilce, mahalle veya tanimli bolge adi",
+      "son_guncelleme": "ISO 8601 tarih-saat; ornek: 2026-12-14T18:30:00+03:00",
+      "deprem_etkisi": "Bolgedeki olculen veya guvenilir kaynaktan tahmin edilen sarsinti etkisi; 0-5 arasi",
+      "yardim_ihbari_sayisi": "Belirlenen zaman araliginda tekillestirilmis yardim ihbari sayisi; negatif olamaz",
+      "iletisim_durumu": "normal, kesintili, kesik veya bilinmiyor degerlerinden biri"
+    },
+    "istege_bagli_alanlar": {
+      "tahmini_etkilenen_nufus": "Bolgedeki tahmini kisi sayisi; kaynak ve tahmin tarihiyle birlikte tutulmali",
+      "bina_sayisi": "Bolgedeki bina sayisi",
+      "veri_akisi_durumu": "normal, azalmis, yok veya bilinmiyor",
+      "son_guvenilir_veri_zamani": "Bolgeden en son guvenilir veri alinan zaman",
+      "ihbar_kaynagi_sayisi": "Birbirinden bagimsiz kaynaklardan gelen ihbar sayisi",
+      "yol_erisimi": "acik, kisitli, kapali veya bilinmiyor",
+      "veri_guven_puani": "Verilerin guvenilirlik puani; 0-100 arasi",
+      "notlar": "Operator veya saha ekibi icin kisa aciklama"
+    }
+  },
+  "analiz_penceresi_dakika": 15,
+  "puanlama": {
+    "azami_puan": 100,
+    "bilesenler": [
+      {
+        "alan": "deprem_etkisi_puani",
+        "azami_puan": 30,
+        "aciklama": "Bolgedeki yerel sarsinti etkisi. Yalnizca depremin merkez buyuklugune bakilmaz; bolgesel olcum veya guvenilir sarsinti tahmini tercih edilir."
+      },
+      {
+        "alan": "iletisim_kesintisi_puani",
+        "azami_puan": 25,
+        "aciklama": "Mobil iletisim veya veri akisinda kesinti olduguna dair guvenilir isaretler. Bilinmiyor degeri kesinti varmis gibi puanlanmaz."
+      },
+      {
+        "alan": "veri_guncelligi_puani",
+        "azami_puan": 15,
+        "aciklama": "Bolgeden uzun suredir yeni ve guvenilir veri gelmemesi. Veri akisinin normal oldugu bolgelerde eski veri tek basina sessizlik kaniti sayilmaz."
+      },
+      {
+        "alan": "etkilenen_nufus_puani",
+        "azami_puan": 15,
+        "aciklama": "Bolgedeki tahmini etkilenen kisi sayisi. Nufus verisi yoksa sifir degil, bilinmiyor olarak isaretlenir."
+      },
+      {
+        "alan": "sessizlik_belirtisi_puani",
+        "azami_puan": 15,
+        "aciklama": "Deprem etkisi kayda degerken yardim ihbari gelmemesi ve/veya bolgeden beklenen veri akisinin kaybolmasi. Tek basina yardim ihbari yoklugu yuksek puan olusturamaz."
+      }
+    ],
+    "onemli_kural": "Yardim ihbari sayisi sifir diye bolge guvenli kabul edilmez. Sessizlik belirtisi puani ancak deprem etkisi veya iletisim/veri akisinda sorun gibi bagimsiz bir isaret varsa verilir. Eksik veri sifir olarak yorumlanmaz."
+  },
+  "oncelik_esikleri": [
+    {
+      "en_az": 0,
+      "en_fazla": 29,
+      "seviye": "rutin_izleme",
+      "ekranda_gosterilecek": "Rutin izleme",
+      "onerilen_islem": "Bolgeyi izlemeye devam et; yeni veri geldiginde puani guncelle."
+    },
+    {
+      "en_az": 30,
+      "en_fazla": 49,
+      "seviye": "gozlem_gerekli",
+      "ekranda_gosterilecek": "Gozlem gerekli",
+      "onerilen_islem": "Bolgedeki iletisim ve ihbar verilerini yeniden kontrol et."
+    },
+    {
+      "en_az": 50,
+      "en_fazla": 69,
+      "seviye": "sessiz_bolge_suphesi",
+      "ekranda_gosterilecek": "Sessiz bolge suphe durumu",
+      "onerilen_islem": "Bolgeyi dogrulama listesine al; guvenilir kaynaklardan ve saha ekiplerinden bilgi iste."
+    },
+    {
+      "en_az": 70,
+      "en_fazla": 100,
+      "seviye": "acil_kontrol_onerisi",
+      "ekranda_gosterilecek": "Acil saha kontrolu oneriliyor",
+      "onerilen_islem": "Yetkili afet koordinasyon ekibine oncelikli kontrol onerisi gonder. Bu sonuc tek basina kurtarma emri degildir."
+    }
+  ],
+  "karar_kurallari": [
+    {
+      "kosul": "yardim_ihbari_sayisi == 0 VE deprem_etkisi >= 3 VE (iletisim_durumu == 'kesintili' VEYA iletisim_durumu == 'kesik' VEYA veri_akisi_durumu == 'azalmis' VEYA veri_akisi_durumu == 'yok')",
+      "sonuc": "sessiz_bolge_suphesi",
+      "aciklama": "Bolgeye iliskin bagimsiz risk ve iletisim isaretleri var; ihbar gelmemesi guvenli oldugunu gostermiyor. Kontrol edilmesi onerilir."
+    },
+    {
+      "kosul": "yardim_ihbari_sayisi == 0 VE iletisim_durumu == 'normal' VE veri_akisi_durumu == 'normal' VE deprem_etkisi < 3",
+      "sonuc": "yeterli_sessizlik_kaniti_yok",
+      "aciklama": "Yardim ihbari yok; ancak sessiz bolge suphe durumu olusturacak bagimsiz belirti bulunmuyor. Rutin izleme surdurulur."
+    },
+    {
+      "kosul": "iletisim_durumu == 'bilinmiyor' VEYA veri_akisi_durumu == 'bilinmiyor' VEYA kritik_veriler_eksik == true",
+      "sonuc": "veri_yetersiz",
+      "aciklama": "Eksik veya bilinmeyen veri, guvenli ya da tehlikeli olarak yorumlanamaz. Veri kaynagi kontrol edilmelidir."
+    },
+    {
+      "kosul": "yardim_ihbari_sayisi > 0",
+      "sonuc": "ihbarlar_ayrica_onceliklendirilmeli",
+      "aciklama": "Yardim ihbarlari bu sessiz bolge puanindan ayri olarak hayati tehlike, mahsur kalma, saglik ihtiyaci ve ihbar dogruluguna gore degerlendirilmelidir."
+    }
+  ],
+  "ornek_test_verileri": [
+    {
+      "bolge_id": "ornek_001",
+      "bolge_adi": "A Mahallesi",
+      "son_guncelleme": "2026-12-14T18:30:00+03:00",
+      "deprem_etkisi": 4,
+      "yardim_ihbari_sayisi": 0,
+      "iletisim_durumu": "kesintili",
+      "veri_akisi_durumu": "azalmis",
+      "tahmini_etkilenen_nufus": 8500,
+      "veri_guven_puani": 75,
+      "beklenen_sonuc": "sessiz_bolge_suphesi",
+      "beklenen_islem": "Bolgeyi saha dogrulamasi icin oncelikli kontrol listesine ekle."
+    },
+    {
+      "bolge_id": "ornek_002",
+      "bolge_adi": "B Mahallesi",
+      "son_guncelleme": "2026-12-14T18:30:00+03:00",
+      "deprem_etkisi": 1,
+      "yardim_ihbari_sayisi": 0,
+      "iletisim_durumu": "normal",
+      "veri_akisi_durumu": "normal",
+      "tahmini_etkilenen_nufus": 1200,
+      "veri_guven_puani": 90,
+      "beklenen_sonuc": "yeterli_sessizlik_kaniti_yok",
+      "beklenen_islem": "Rutin izlemeyi surdur."
+    },
+    {
+      "bolge_id": "ornek_003",
+      "bolge_adi": "C Mahallesi",
+      "son_guncelleme": "2026-12-14T18:30:00+03:00",
+      "deprem_etkisi": 4,
+      "yardim_ihbari_sayisi": 0,
+      "iletisim_durumu": "bilinmiyor",
+      "veri_akisi_durumu": "bilinmiyor",
+      "tahmini_etkilenen_nufus": null,
+      "veri_guven_puani": 20,
+      "beklenen_sonuc": "veri_yetersiz",
+      "beklenen_islem": "Veri kaynagini kontrol et; bolgeyi otomatik olarak guvenli kabul etme."
+    }
+  ],
+  "cikti_ornegi": {
+    "bolge_id": "ornek_001",
+    "sessiz_bolge_puani": 72,
+    "oncelik_seviyesi": "acil_kontrol_onerisi",
+    "durum": "dogrulama_bekliyor",
+    "nedenler": [
+      "Bolgedeki deprem etkisi yuksek",
+      "Iletisimde kesinti belirtisi var",
+      "Beklenen veri akisinda azalma var",
+      "Analiz penceresinde yardim ihbari alinmadi"
+    ],
+    "onerilen_eylem": "Yetkili ekip tarafindan saha kontrolu veya guvenilir kaynaklardan dogrulama onerilir.",
+    "uyari": "Bu puan enkaz, yarali veya mahsur kalmis kisi oldugunu kanitlamaz."
+  },
+  "uygulama_notlari": [
+    "Eksik degerleri ilk prototip icin ornektir; gercek saha verileriyle test edilmeden operasyonel karar icin kullanilmaz.",
+    "Depremin buyuklugu tek basina mahalle duzeyindeki etkiyi belirlemez; yerel sarsinti, zemin, bina stogu ve veri kalitesi birlikte ele alinmalidir.",
+    "Bolge sinirlari ve nufus verilerinin kaynagi ile guncellenme tarihi saklanmalidir.",
+    "Ayni ihbar veya cihazdan gelen tekrarlar tekil olay olarak sayilmalidir.",
+    "Veri gelmemesi ile verinin guvenilir bicimde 'sifir ihbar' gostermesi birbirinden ayrilmalidir.",
+    "Sistem, yetkili afet yonetim birimlerinin karar ve komuta sureclerinin yerine gecmez."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "senaryo": "03_celiskili_ihbar",
+  "aciklama": "Aynı noktadan biri gaz kaçağı, biri her şeyin normal olduğunu bildiriyor. Yakındaki sensör düşük değer ölçüyor. Sistem birine körü körüne inanmamalı, belirsiz demeli.",
+  "deprem": {
+    "buyukluk": 6.5,
+    "derinlik_km": 10,
+    "merkez": [39.75, 39.49],
+    "zaman_utc": "2026-12-14T00:12:08Z"
+  },
+  "sensorler": [
+    {"id": "S1", "tip": "gaz", "deger": 10, "birim": "ppm", "konum": [39.760, 39.500], "zaman_utc": "2026-12-14T00:25:00Z"}
+  ],
+  "ihbarlar": [
+    {"id": "I1", "metin": "Gaz kaçağı var, herkes uzaklaşsın!", "konum": [39.760, 39.500], "zaman_utc": "2026-12-14T00:25:30Z"},
+    {"id": "I2", "metin": "Burada her şey normal, koku yok", "konum": [39.760, 39.500], "zaman_utc": "2026-12-14T00:26:10Z"}
+  ],
+  "beklenen": {
+    "olay": "gaz_kacagi",
+    "durum": "belirsiz",
+    "oncelik": "dusuk",
+    "guven": "dusuk",
+    "teyit_gerekli": true
+  }
+}
